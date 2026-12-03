@@ -22,7 +22,7 @@ MKT = {'ml': 'ML', 'total': 'Total', 'f5_ml': 'F5 ML', 'f5_total': 'F5 total', '
        'HIT': 'Hitter prop', 'HSP': 'Hitter prop (vs SP)', 'OUTS': 'Outs prop', 'KOP': 'Prop (Kalshi vs Pinnacle)'}
 imp = lambda o: 100 / (o + 100) if o > 0 else -o / (-o + 100)
 def to_am(p):
-    if p is None or p <= 0 or p >= 1: return None
+    if p is None or p <= 0.001 or p >= 0.999: return None
     return -round(100 * p / (1 - p)) if p >= .5 else round(100 * (1 - p) / p)
 def payout(cost):   # units won per 1 unit risked at an implied cost
     return (1 - cost) / cost if cost else None

@@ -53,7 +53,7 @@ K_ORDER = ['K-LENGTH UNDER', 'K-SEASON-ANCHOR UNDER', 'VELO-DECLINE K UNDER (pap
 fee = lambda p: 0.07 * p * (1 - p)
 imp = lambda o: 100 / (o + 100) if o > 0 else -o / (-o + 100)
 def to_am(p):
-    if p is None or p <= 0 or p >= 1: return None
+    if p is None or p <= 0.001 or p >= 0.999: return None
     return -round(100 * p / (1 - p)) if p >= .5 else round(100 * (1 - p) / p)
 def max_kalshi(t):
     """highest Kalshi price (cents) whose cost incl. fee is <= t"""

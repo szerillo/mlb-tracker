@@ -182,7 +182,7 @@ for d in dates:
                 if not nm or v is None or od is None or sd not in('over','under') or not 100<=abs(od)<=500: continue
                 k=(nm,AT[typ],float(v),sd); 
                 if od>BK[k].get('odds',-9999): BK[k]=dict(odds=od,book=BOOKS[bid])
-am=lambda p: f"{-100*p/(1-p):+.0f}" if p>=.5 else f"+{100*(1-p)/p:.0f}"
+am=lambda p: "—" if (p is None or p<=0.001 or p>=0.999) else (f"{-100*p/(1-p):+.0f}" if p>=.5 else f"+{100*(1-p)/p:.0f}")
 def best_book(nm,kind,line,side):
     b=BK.get((nz(nm),kind,line,side))
     return f"{b['book']} {b['odds']:+d}" if b else '-'

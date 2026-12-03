@@ -106,7 +106,7 @@ const MK_NAME={ml:'Moneyline',total:'Total',tt:'Team totals',f5_ml:'F5 moneyline
 const state={view:'market',day:'today',mkt:'all',open:{},showInfo:false};
 let B=null, LIVE={ts:null,m:{}};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fee=p=>0.07*p*(1-p), toAm=p=>p==null||p<=0||p>=1?null:(p>=0.5?-Math.round(100*p/(1-p)):Math.round(100*(1-p)/p));
+const fee=p=>0.07*p*(1-p), toAm=p=>p==null||!Number.isFinite(+p)||p<=0.001||p>=0.999?null:(p>=0.5?-Math.round(100*p/(1-p)):Math.round(100*(1-p)/p));
 const am=o=>o==null?'–':(o>0?'+':'')+o, pct=(x,d=1)=>x==null?'–':(x*100).toFixed(d)+'%', sgn=(x,d=1)=>x==null?'–':((x>0?'+':'')+(+x).toFixed(d));
 const cls=x=>x==null?'mut':(x>0?'pos':'neg');
 const todayET=()=>new Date(Date.now()-4*3600e3).toISOString().slice(0,10), tomET=()=>new Date(Date.now()+20*3600e3).toISOString().slice(0,10);

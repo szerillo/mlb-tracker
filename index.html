@@ -3686,9 +3686,10 @@ function poSeriesStripHTML(g){
           pA = rec(gn - 1, w.a||0, w.b||0);
         }
       } catch (e) {}
-      const _am = q => q >= 0.5 ? -Math.round(100*q/(1-q)) : Math.round(100*(1-q)/q);
+      /* certainty band: p>=0.999 or p<=0.001 (|odds|>=99900) shows the site's missing-odds dash, never a fake price */
+      const _am = q => (!Number.isFinite(q) || q >= 0.999 || q <= 0.001) ? null : (q >= 0.5 ? -Math.round(100*q/(1-q)) : Math.round(100*(1-q)/q));
       const favA = pA >= 0.5, fav = favA ? s.a : s.b, p = favA ? pA : 1 - pA, ml = _am(p);
-      proj = ' <span class="apx-series-proj">Series: <b>' + fav + ' ' + (p*100).toFixed(1) + '%</b> (' + (ml>0?'+':'') + ml + ')</span>';
+      proj = ' <span class="apx-series-proj">Series: <b>' + fav + ' ' + (p*100).toFixed(1) + '%</b>' + (ml==null ? '' : ' (' + (ml>0?'+':'') + ml + ')') + '</span>';
     }
   } catch (e) {}
   return '<div class="apx-series"><span class="apx-series-lbl">' + lbl + '</span>' + proj + '</div>';
@@ -9222,7 +9223,7 @@ function renderTeamCompareTab(){
     try{ if(ts) await Promise.all(ts.map(t=>getTeamRoster(t.id).catch(()=>null))); }catch(e){}
     const teams = _tcmpBuildTeams();
     root.classList.remove('loading');
-    if(!teams || !teams.length){ root.innerHTML='<div class="rk-empty">Team data still loading — reopen in a moment.</div>'; return; }
+    if(!teams || !teams.length){ root.innerHTML='<div class="rk-empty">No lineups are posted for this date, so there is nothing to compare yet. Team Compare fills in once lineups are out.</div>'; return; }
     if(!TEAM_COMPARE_SEL){
       // default: two clubs with the best + worst overall (avg of all pct) for contrast
       const score=t=>{const v=Object.values(t.pct);return v.length?v.reduce((a,b)=>a+b,0)/v.length:0;};
@@ -9230,7 +9231,7 @@ function renderTeamCompareTab(){
       TEAM_COMPARE_SEL=new Set([byScore[0].id]);   // land on the top club's lineup card
     }
     _tcmpRender(root, teams);
-  });
+  }).catch(e=>{ root.classList.remove('loading'); root.innerHTML='<div class="rk-empty">Team Compare could not load. Try Refresh.</div>'; console.warn('team compare', e); });
 }
 // Savant diverging color for a 0-100 percentile: blue (low) -> light (mid) -> red (high).
 function _tcmpColor(p){
@@ -10592,8 +10593,8 @@ let PF_DETAIL = 'compact';   // 'compact' | 'detailed'
 let PF_PHASE  = 'proj';      // 'proj' | 'cur'
 
 function _pfImp(o){ if(o==null) return null; o=+o; return o>0 ? 100/(o+100) : (-o)/((-o)+100); }
-function _pfP2Odds(p){ if(p==null||p<=0||p>=1) return '—'; return p>=0.5 ? ''+Math.round(-100*p/(1-p)) : '+'+Math.round(100*(1-p)/p); }
-function _pfOddsStr(o){ return o==null ? '—' : (o>0 ? '+'+o : ''+o); }
+function _pfP2Odds(p){ if(p==null||!Number.isFinite(+p)||p<=0.001||p>=0.999) return '—'; return p>=0.5 ? ''+Math.round(-100*p/(1-p)) : '+'+Math.round(100*(1-p)/p); }
+function _pfOddsStr(o){ return (o==null||!Number.isFinite(+o)||Math.abs(+o)>=99900) ? '—' : (o>0 ? '+'+o : ''+o); }
 function _pfPc(x){ return x==null ? '—' : (x*100).toFixed(1)+'%'; }
 function _pfFmtStat(key,v){
   if(v==null) return '—';
@@ -10718,7 +10719,7 @@ async function renderWsMvp(){
   if(!D||!D.players||!D.players.length){ sec.style.display='none'; return; }
   sec.style.display='';
   const TID={MIL:158,TB:139,CLE:114,LAD:119}, logo=t=>`<img src="https://www.mlbstatic.com/team-logos/${TID[t]||0}.svg" alt="">`;
-  const am=o=>o==null?'–':(o>0?'+':'')+o, pc=v=>v==null?'–':(v*100).toFixed(1)+'%';
+  const am=o=>(o==null||!Number.isFinite(+o)||Math.abs(+o)>=99900)?'–':(o>0?'+':'')+o, pc=v=>v==null?'–':(v*100).toFixed(1)+'%';
   const sp=D.series_p||{};
   document.getElementById('pf-ws-mvp-sub').textContent=`${D.series||''} · ${D.stage||''} · series ${Object.entries(sp).map(([t,v])=>t+' '+Math.round(v*100)+'%').join(' / ')}`;
   const draw=()=>{
@@ -11210,6 +11211,7 @@ document.querySelectorAll(".tab").forEach(btn => {
     if (btn.dataset.tab === "rankings") renderRankingsTab();
     if (btn.dataset.tab === "hitter-ranks") renderHitterRanksTab();
     if (btn.dataset.tab === "team-rankings") renderTeamRankingsTab();
+    if (btn.dataset.tab === "team-compare") renderTeamCompareTab();   // was missing: the tab only rendered after a date change
     if (btn.dataset.tab === "proj")     renderProjectionsTab();
     if (btn.dataset.tab === "winprob")  renderWinprobTab();
     if (btn.dataset.tab === "futures")  renderFuturesTab();

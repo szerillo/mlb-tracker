@@ -38,7 +38,8 @@ ROUND_ORDER=['F','D','L','W']
 def _get(u,timeout=20):
     return json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'x'}),timeout=timeout))
 def american(p):
-    p=min(max(p,1e-6),1-1e-6); return round(-100*p/(1-p)) if p>=0.5 else round(100*(1-p)/p)
+    if p is None or p<=0.001 or p>=0.999: return None   # certainty band: no fake +/-99999900 price
+    return round(-100*p/(1-p)) if p>=0.5 else round(100*(1-p)/p)
 
 # ── conditional series math ──────────────────────────────────────────────────
 def cond_dist(games, teamA, aw, bw):

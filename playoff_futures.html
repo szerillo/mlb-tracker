@@ -378,14 +378,16 @@ let sortK='ws_pct', dir=-1;          // Projections tables
 let mSortK='edge', mDir=-1;          // Edges tables (default: biggest edge first)
 const num=v=>(v==null||isNaN(v))?null:+v;
 const fmt=v=>v==null?'<span class="dash">—</span>':(v>=99.95?'100':(v<0.05?'0':v.toFixed(1)))+'%';
-const fmtOdds=o=>o==null?'':((o>0?'+':'')+o);
+/* certainty band: p>=0.999 or p<=0.001 (|odds|>=99900) shows the site's missing-odds dash, never a fake price */
+const AM_CAP=99900, isLockAm=o=>!Number.isFinite(+o)||Math.abs(+o)>=AM_CAP;
+const fmtOdds=o=>o==null?'':(isLockAm(o)?'—':((o>0?'+':'')+o));
 const pctToAmerican=p=>{
-  if(p==null) return null;
+  if(p==null||!Number.isFinite(+p)||p>=99.9||p<=0.1) return null;
   const q=Math.max(0.2,Math.min(99.8,p));
   if(q===50) return 100;
   return q>50 ? Math.round(-(q/(100-q))*100) : Math.round(((100-q)/q)*100);
 };
-const fmtAm=o=>o==null?'—':(o>0?'+'+o:String(o));
+const fmtAm=o=>(o==null||isLockAm(o))?'—':(o>0?'+'+o:String(o));
 function fairStack(pct){
   if(pct==null) return '<td class="mkc"><span class="dash">—</span></td>';
   return `<td class="mkc"><div class="p">${fmtAm(pctToAmerican(pct))}</div><div class="fo">${fmt(pct)}</div></td>`;
@@ -648,7 +650,7 @@ function applyTodayWP(series,lane2,TW){
       rec(i+1,a+1,b,p*pw[i]); rec(i+1,a,b+1,p*(1-pw[i])); };
     rec(nx,w.a||0,w.b||0,1);
     const pA=Object.entries(dist).reduce((t,[k,v])=>t+(k[0]==='a'?v:0),0), old=s.model.p_a;
-    const am=q=>q>=.5?-Math.round(100*q/(1-q)):Math.round(100*(1-q)/q);
+    const am=q=>(!Number.isFinite(q)||q>=.999||q<=.001)?null:(q>=.5?-Math.round(100*q/(1-q)):Math.round(100*(1-q)/q));
     const ex={}; Object.keys(s.model.exact||dist).forEach(k=>ex[k]=+(dist[k]||0).toFixed(4)); Object.keys(dist).forEach(k=>ex[k]=+dist[k].toFixed(4));
     s.games=g2; s.model={...s.model,p_a:+pA.toFixed(4),p_b:+(1-pA).toFixed(4),ml_a:am(pA),ml_b:am(1-pA),exact:ex};
     // carry the change through the bracket: every later-round % for a team scales with its series win %

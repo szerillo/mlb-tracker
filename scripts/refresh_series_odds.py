@@ -136,7 +136,7 @@ def _dec(o):
 
 def _american(p):
     """implied prob (0..1) -> American odds."""
-    if p is None or p <= 0 or p >= 1: return None
+    if p is None or p <= 0.001 or p >= 0.999: return None
     return round(-100*p/(1-p)) if p >= 0.5 else round(100*(1-p)/p)
 
 def _best(cands):

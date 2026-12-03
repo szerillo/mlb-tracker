@@ -172,7 +172,7 @@ let B=null, BS=null, TS=null, GR=[], LIVE={ts:null,m:{}};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fee=p=>0.07*p*(1-p);
 const imp=o=>o>0?100/(o+100):-o/(-o+100);
-const toAm=p=>p==null||p<=0||p>=1?null:(p>=0.5?-Math.round(100*p/(1-p)):Math.round(100*(1-p)/p));
+const toAm=p=>p==null||!Number.isFinite(+p)||p<=0.001||p>=0.999?null:(p>=0.5?-Math.round(100*p/(1-p)):Math.round(100*(1-p)/p));
 const amTxt=o=>o==null?'–':(o>0?'+':'')+o;
 const pct=(x,d=1)=>x==null||isNaN(x)?'–':(x*100).toFixed(d)+'%';
 const sgn=(x,d=1)=>x==null||isNaN(x)?'–':((x>0?'+':'')+(+x).toFixed(d));
