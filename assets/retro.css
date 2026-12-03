@@ -1,0 +1,193 @@
+/* BARTOLO retro pass (Dec 2026). Look: newspaper agate box scores by day (light), ballpark scoreboard at night (dark).
+   CSS only: no data, values, gates or page structure change. Loaded last on each page so it wins ties.
+   Fonts: Archivo Narrow (headings, tabs, table heads), Libre Franklin (body), Courier Prime (numbers in mono slots). */
+
+/* ---- palette: dark = scoreboard ---- */
+:root {
+  --bg: #0e1410; --panel: #141d17; --panel2: #18231c; --panel-hover: #1c2a21; --border: #34433a;
+  --text: #ece5d0; --muted: #aaa38c; --accent: #e3b04b;
+  --line: #34433a; --tx: #ece5d0; --mut: #aaa38c;                       /* methodology.html names */
+  --lead: #e3b04b; --lean: #9cc3a6; --watch: #d39a78;                   /* sharp props / sides tiers */
+  --fillA: #1d2a21; --fillB: #6b5a2c;
+  --display: "Archivo Narrow", "Arial Narrow", "Helvetica Condensed", sans-serif;
+  --body: "Libre Franklin", "Franklin Gothic Book", "Franklin Gothic Medium", Arial, sans-serif;
+  --sans: var(--body);
+  --mono: "Courier Prime", "Courier New", Courier, monospace;
+  --rule: 2px solid var(--text);
+}
+/* ---- palette: light = newsprint (index.html theme toggle) ---- */
+body.light-theme {
+  --bg: #f2eee3; --panel: #faf7ee; --panel-hover: #ebe5d5; --border: #bdb4a0;
+  --text: #1b1a17; --muted: #5b5547; --accent: #9c2f1f;
+}
+
+/* ---- type ---- */
+html, body { font-family: var(--body) !important; }
+body { font-feature-settings: "tnum" 1, "lnum" 1; -webkit-font-smoothing: auto; }
+h1, h2, h3, h4, .brand h1, .top h1 { font-family: var(--display) !important; letter-spacing: 0.03em; }
+h1 { text-transform: uppercase; }
+.tab, .tabs button, button.tab { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.92em; }
+code, kbd, .mono, [class*="mono"] { font-family: var(--mono) !important; }
+
+/* ---- rules instead of cards: flat panels, hairline borders, no shadows, square corners ---- */
+.panel, .card, [class$="-card"], [class*="-card "], .box, section > .wrap { box-shadow: none !important; }
+button, select, input, .btn, .chip, .pill, .badge, .tag, .grade, .theme-toggle, .gloss-btn { border-radius: 2px !important; }
+:focus-visible { outline: 2px solid var(--accent) !important; outline-offset: 1px; }
+hr { border: 0; border-top: 3px double var(--border); }
+
+/* ---- agate tables: condensed heads over a heavy rule, hairline rows, tabular figures ---- */
+table { border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
+thead th, table th {
+  font-family: var(--display) !important; text-transform: uppercase; letter-spacing: 0.05em;
+  border-bottom: var(--rule) !important; font-weight: 700;
+}
+tbody td { border-bottom: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: 2px solid var(--border); }
+
+/* ---- links: underlined like the early web, accent ink ---- */
+a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
+p a, .sub a, footer a, .hdr-built a { text-decoration: underline; }
+
+/* ---- motion: nothing glows or slides ---- */
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---- default purple/blue accents swapped for period inks (same roles, distinct hues) ---- */
+.asg-role.sp { color: #9cc3a6 !important; }
+.asg-role.rp { color: #d39a78 !important; }
+.wsmvp-tbl .bar { background: var(--accent) !important; }
+.pfx-mets.fin .pfx-p.mkt, .pfx-hdr .pfx-mets.fin > span.mkt { color: #8fb3c9 !important; }
+.tag.gs { background: #d39a78 !important; }
+body.light-theme .pfx-mets.fin .pfx-p.mkt, body.light-theme .pfx-hdr .pfx-mets.fin > span.mkt { color: #2f4f6f !important; }
+
+/* ---- early-2000s sports-site nav: active tab is a solid ink block, header sits on a double rule ---- */
+.tab.active, .tabs button.active, .tabs .on, button.tab[aria-selected="true"] {
+  background: var(--accent) !important; color: var(--bg) !important; border-bottom-color: var(--accent) !important;
+}
+header { border-bottom: 3px double var(--border); padding-bottom: 0.4rem; }
+
+/* ---- explicit Inter declarations on reader-facing pieces fall back to the period body face ---- */
+.gloss-modal { font-family: var(--body) !important; }
+/* Not touched: Action PRO export cards (.apx-*, html2canvas stage with inline styles) keep their own type and colors. */
+
+/* ---- generated from the design audit: every flagged in-scope selector ---- */
+.an-proj-banner,
+.apx-card,
+.apx-lu,
+.apx-modeseg,
+.apx-modeseg-btn,
+.apx-pill,
+.apx-toggle,
+.back,
+.badge,
+.banner,
+.brktip,
+.bt-intro { border-radius: 2px !important; }
+.bt-stat,
+.btn,
+.card,
+.cf-tabs button,
+.chartbox,
+.chip,
+.clv-datebar select,
+.clv-sumcard,
+.controls,
+.env-box,
+.error,
+.exwrap { border-radius: 2px !important; }
+.gloss-btn,
+.gloss-modal,
+.gtab,
+.help,
+.lg,
+.lu-tbd,
+.lu-view-toggle,
+.m-bp-box, .m-ump-box, .m-wx-box, .m-park-box, .m-lineup-box,
+.m-center-box,
+.m-matchup-bar,
+.m-odds-cell,
+.m-sp-box { border-radius: 2px !important; }
+.m-venue-badge,
+.methbox,
+.modal,
+.modal-gamestrip .mgs-chip,
+.modal-nav,
+.note,
+.panel,
+.pf-section,
+.pfx-card,
+.pfx-fill,
+.pfx-seg,
+.pfx-trk { border-radius: 2px !important; }
+.pg-grid,
+.pill,
+.placeholder,
+.play,
+.pm-pill,
+.po-byewrap,
+.po-col,
+.po-team,
+.proj-sub-btn,
+.pt-bp-card,
+.pt-sp-card,
+.pt-stat-group { border-radius: 2px !important; }
+.rank-chip,
+.rk-box,
+.rk-filter button,
+.rk-mode-toggle button,
+.sb-table,
+.sb-wp-link,
+.sbgame iframe,
+.sc-table,
+.scard,
+.sec,
+.seg,
+.sp-bigchart { border-radius: 2px !important; }
+.sp-spark-cell,
+.subtab,
+.subtabs button,
+.sum,
+.tcmp-chip,
+.tcmp-panel,
+.tcmp-track,
+.tcmp-viewtog button:first-child,
+.theme-toggle,
+.uni-chip,
+.why,
+.wp-backtest { border-radius: 2px !important; }
+.wp-date-select,
+.wp-detail,
+.wp-edge-pill,
+.wp-game-card,
+.wp-histogram,
+.wp-luck-banner,
+.wp-metric,
+.wp-teamcol,
+.wpb-spark,
+.wpb-stat,
+.wpb-thpill,
+.wsmvp-tog { border-radius: 2px !important; }
+body.embed-mode .modal-bg.active .modal,
+select,
+select,input[type=date],input[type=text] { border-radius: 2px !important; }
+.apx-card-f5,
+.apx-modeseg-btn.active,
+.brktip,
+.gloss-modal,
+.gtab.on,
+.hot,
+.methbox,
+.modal-gamestrip .mgs-chip.mgs-cur,
+.pfx-dot,
+.seg button.on,
+.tcmp-bub,
+.wp-game-card.selected { box-shadow: none !important; }
+.wp-game-card.wp-lucky,
+body.embed-mode .modal-bg.active .modal { box-shadow: none !important; }
+.ft-stars,
+.modal-nav,
+.pf-stars,
+.sb-pg-wp.pg-strong { text-shadow: none !important; backdrop-filter: none !important; }
+.lu-sp,
+.sbar,
+.slegend .lgbar,
+td.b .fill { background-image: none !important; }
