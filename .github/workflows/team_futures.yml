@@ -48,6 +48,9 @@ jobs:
         run: python scripts/refresh_team_futures_odds.py
 
       - name: Refresh win totals + playoff Y/N from BettingPros consensus
+        env:
+          # Repo secret required (H1M051): the key is no longer hardcoded in the script.
+          BETTINGPROS_API_KEY: ${{ secrets.BETTINGPROS_API_KEY }}
         run: python scripts/refresh_team_futures_bp.py
         continue-on-error: true
 
