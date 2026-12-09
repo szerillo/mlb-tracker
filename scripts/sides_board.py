@@ -72,7 +72,7 @@ def p_over_f5(line, proj):
     kk = max(-2.5, min(2.5, line - proj)); pos = (kk + 2.5) / 0.5
     i = min(10, math.floor(pos)); j = min(10, i + 1)
     return max(.02, min(.98, col[i] + (pos - i) * (col[j] - col[i])))
-def p_over_tt(line, mu, r=8.0):
+def p_over_tt(line, mu, r=8.0):   # r=8 is paired with the 0.68 shrink below; 2026 MLE of r alone is 3.42 (tools/nb_dispersion)
     mu = mu + 0.20; p = r / (r + mu); cdf = p ** r; lg = 0
     for x in range(1, math.floor(line) + 1):
         lg += math.log((x - 1 + r) / x); cdf += math.exp(lg + r * math.log(p) + x * math.log(1 - p))

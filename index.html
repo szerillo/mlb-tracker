@@ -3260,7 +3260,9 @@ function pgPOver(line, projTotal, k) {
 }
 
 // Team-total over-prob: negative binomial (Fable 2026-08-03), mean mu = projected
-// team runs, dispersion r=3.5. Replaces Normal(k) for team totals (Normal
+// team runs, dispersion r=8 (the default below; it is paired with the 0.68 logit shrink applied to the
+// edge pill and in scripts/sides_board.py p_over_tt; the TT=mucal_lam28 market blend in _apxEdgeBarTT is computed
+// but not used in the pill's probability or edge). 2026 MLE of r alone is 3.42: tools/nb_dispersion. Replaces Normal(k) for team totals (Normal
 // over-states single-team overs ~6pp). Returns P(X > line), line = x.5.
 function pgPOverTeam(line, mu, r){
   if(line==null || mu==null || mu<=0) return null;
