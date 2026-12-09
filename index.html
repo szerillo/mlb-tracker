@@ -3266,7 +3266,7 @@ function pgPOver(line, projTotal, k) {
 // over-states single-team overs ~6pp). Returns P(X > line), line = x.5.
 function pgPOverTeam(line, mu, r){
   if(line==null || mu==null || mu<=0) return null;
-  r = r || 8.0; mu = mu + 0.20;
+  r = r || 200; mu = mu + 0.20;   // NB-JOINT-1 fit (tools/nb_joint): r at the search bound, near Poisson; paired with k=0.66
   const p = r/(r+mu);
   let cdf = Math.pow(p, r), lg = 0;
   const n = Math.floor(line);
@@ -3508,7 +3508,7 @@ function _apxEdgeBarTT(g){
     if(pv==null) return '<span class="apx-pill">'+ab+' —</span>';
     if(!(tt.over&&tt.over.odds!=null)||!(tt.under&&tt.under.odds!=null)) return '<span class="apx-pill">'+ab+' thin mkt</span>'; const ovBE=(tt.over&&tt.over.odds!=null)?_breakeven(tt.over.odds):0.5;
     const unBE=(tt.under&&tt.under.odds!=null)?_breakeven(tt.under.odds):0.5;
-    const _dvS=ovBE+unBE, dvO=_dvS>0?ovBE/_dvS:0.5, dvU=_dvS>0?unBE/_dvS:0.5; /* TT=mucal_lam28_v1 (Fable 2026-09-07: model over-sharp, 45->28): invert devigged mkt to implied proj, blend 28% toward model, edge vs VIGGED best price */ let _lo=0.05,_hi=30; for(let _it=0;_it<48;_it++){const _m=(_lo+_hi)/2,_p=pgPOverTeam(tt.line,_m); if(_p==null)break; if(_p<dvO)_lo=_m; else _hi=_m;} const _mkA=(_lo+_hi)/2, _usedA=_mkA+0.28*(mu-_mkA), _pc=pgPOverTeam(tt.line,_usedA), _pt=(_pc==null?pv:_pc); const pc=1/(1+Math.exp(-0.68*Math.log(pv/(1-pv)))); /* TT=empctr_v1: outcome-centered NB b=0.68; raw edge vs vigged implied; flag 3% like ML/totals */ const eO=(pc-ovBE)*100, eU=((1-pc)-unBE)*100; /* EDGES=recal_2026-08-16: TT edge = 0.4*(model - devigged close) */
+    const _dvS=ovBE+unBE, dvO=_dvS>0?ovBE/_dvS:0.5, dvU=_dvS>0?unBE/_dvS:0.5; /* TT=mucal_lam28_v1 (Fable 2026-09-07: model over-sharp, 45->28): invert devigged mkt to implied proj, blend 28% toward model, edge vs VIGGED best price */ let _lo=0.05,_hi=30; for(let _it=0;_it<48;_it++){const _m=(_lo+_hi)/2,_p=pgPOverTeam(tt.line,_m); if(_p==null)break; if(_p<dvO)_lo=_m; else _hi=_m;} const _mkA=(_lo+_hi)/2, _usedA=_mkA+0.28*(mu-_mkA), _pc=pgPOverTeam(tt.line,_usedA), _pt=(_pc==null?pv:_pc); const pc=1/(1+Math.exp(-0.66*Math.log(pv/(1-pv)))); /* TT=empctr_v1: outcome-centered NB b=0.68; raw edge vs vigged implied; flag 3% like ML/totals */ const eO=(pc-ovBE)*100, eU=((1-pc)-unBE)*100; /* EDGES=recal_2026-08-16: TT edge = 0.4*(model - devigged close) */
     const over=eO>=eU; const e=over?eO:eU;
     const lean=(over?"o":"u")+tt.line; var _od=over?((tt.over&&tt.over.odds!=null)?tt.over.odds:null):((tt.under&&tt.under.odds!=null)?tt.under.odds:null); var _os=_od!=null?(_od>0?" +"+_od:" "+_od):"";
     const cls=e>=3?" apx-edge-strong":"";

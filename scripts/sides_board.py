@@ -72,12 +72,12 @@ def p_over_f5(line, proj):
     kk = max(-2.5, min(2.5, line - proj)); pos = (kk + 2.5) / 0.5
     i = min(10, math.floor(pos)); j = min(10, i + 1)
     return max(.02, min(.98, col[i] + (pos - i) * (col[j] - col[i])))
-def p_over_tt(line, mu, r=8.0):   # r=8 is paired with the 0.68 shrink below; 2026 MLE of r alone is 3.42 (tools/nb_dispersion)
+def p_over_tt(line, mu, r=200.0):   # NB-JOINT-1 fit (tools/nb_joint): r at the search bound, paired with k=0.66; main ships r=8 / 0.68
     mu = mu + 0.20; p = r / (r + mu); cdf = p ** r; lg = 0
     for x in range(1, math.floor(line) + 1):
         lg += math.log((x - 1 + r) / x); cdf += math.exp(lg + r * math.log(p) + x * math.log(1 - p))
     pv = min(max(1 - cdf, 1e-4), 1 - 1e-4)
-    return 1 / (1 + math.exp(-0.68 * math.log(pv / (1 - pv))))   # TT=empctr_v1
+    return 1 / (1 + math.exp(-0.66 * math.log(pv / (1 - pv))))   # TT=empctr_v1, k refit 0.66 (NB-JOINT-1)
 
 def jl(p):
     if not os.path.exists(p): return []
