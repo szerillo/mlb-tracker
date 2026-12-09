@@ -11,7 +11,7 @@ Writes:
   data/game_lines/board_close/YYYY-MM-DD.json   closes frozen in the last FREEZE_MIN min before first pitch
 
 Edge math mirrors the app (index.html): ML = wp - implied; totals = empirical CDF lookup (pgPOver / pgPOverF5);
-team totals = NB(mu+0.20, r=8) then outcome-centred logit x0.68. Thresholds = OCTOBER_RULES (total +2.5, F5 and TT +3.5)
+team totals = NB(mu+0.20, r=3.4) then outcome-centred logit x0.68. Thresholds = OCTOBER_RULES (total +2.5, F5 and TT +3.5)
 and the app's ML highlight (+3). Flow signals (public %, Kalshi prints) are shown as ungraded context, never as calls.
 Read-only. Places nothing.
 """
@@ -72,7 +72,7 @@ def p_over_f5(line, proj):
     kk = max(-2.5, min(2.5, line - proj)); pos = (kk + 2.5) / 0.5
     i = min(10, math.floor(pos)); j = min(10, i + 1)
     return max(.02, min(.98, col[i] + (pos - i) * (col[j] - col[i])))
-def p_over_tt(line, mu, r=8.0):
+def p_over_tt(line, mu, r=3.4):   # 2026 MLE 3.42 (tools/nb_dispersion); was 8.0
     mu = mu + 0.20; p = r / (r + mu); cdf = p ** r; lg = 0
     for x in range(1, math.floor(line) + 1):
         lg += math.log((x - 1 + r) / x); cdf += math.exp(lg + r * math.log(p) + x * math.log(1 - p))

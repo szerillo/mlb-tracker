@@ -3260,11 +3260,11 @@ function pgPOver(line, projTotal, k) {
 }
 
 // Team-total over-prob: negative binomial (Fable 2026-08-03), mean mu = projected
-// team runs, dispersion r=3.5. Replaces Normal(k) for team totals (Normal
+// team runs, dispersion r=3.4 (2026 MLE 3.42, CI 3.13-3.74, tools/nb_dispersion). Replaces Normal(k) for team totals (Normal
 // over-states single-team overs ~6pp). Returns P(X > line), line = x.5.
 function pgPOverTeam(line, mu, r){
   if(line==null || mu==null || mu<=0) return null;
-  r = r || 8.0; mu = mu + 0.20;
+  r = r || 3.4; mu = mu + 0.20;
   const p = r/(r+mu);
   let cdf = Math.pow(p, r), lg = 0;
   const n = Math.floor(line);
