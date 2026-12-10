@@ -1,0 +1,57 @@
+/* BARTOLO skin on the portal kit (Dec 9). Loaded after /assets/retro.css, so it wins ties.
+   Day (newsprint) is the default; Night only when the reader saved it (mlb_theme=dark). */
+:root,html body,html body.light-theme{
+  --pk-team:#bf0d3e;--pk-team2:#0c2340;
+  --bg:var(--pk-paper);--pk-white:#fff;--pk-zebra:#f8f5ec;--panel:var(--pk-white);--panel2:var(--pk-paper2);--panel-hover:var(--pk-hl);--border:var(--pk-rule);--text:var(--pk-ink);--muted:var(--pk-ink2);--accent:var(--pk-team);
+  --line:var(--pk-rule);--tx:var(--pk-ink);--mut:var(--pk-ink2);--lead:var(--pk-team);
+  --display:var(--pk-head);--body:var(--pk-body);--sans:var(--pk-body);--mono:var(--pk-body)}
+html body{background:var(--pk-paper)!important;color:var(--pk-ink)!important;font-family:var(--pk-body)!important;max-width:none!important}
+/* header: kit masthead replaces the brand block; date/status/glossary stay as a slim line */
+body>header{padding:0!important;background:var(--pk-paper)!important;border:0!important}
+body>header .brand{display:none!important}
+body>header>.sub{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 10px!important;font:600 12px var(--pk-head)!important;text-transform:uppercase;letter-spacing:.04em;color:var(--pk-ink2)!important;border-bottom:1px solid var(--pk-rule)}
+body>header>.sub .gloss-btn,body>header>.sub .theme-toggle{position:static!important;border-radius:0!important;border:2px solid var(--pk-ink)!important;background:var(--pk-white)!important;color:var(--pk-ink)!important;font:700 12px/1 var(--pk-head)!important;text-transform:uppercase;min-height:36px;padding:0 10px!important;box-shadow:2px 2px 0 var(--pk-ink)}
+#status.live{color:var(--pk-up)!important}
+/* 18 chip tabs that wrapped into 12 rows on a phone -> one scrolling row of folder tabs with group labels */
+.tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:0!important;padding:6px 6px 0!important;margin:0!important;border-bottom:3px solid var(--pk-team)!important;background:var(--pk-paper)!important;max-width:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .tab{flex:0 0 auto;position:relative;min-height:44px;display:flex;align-items:center;border-radius:0!important;border:1px solid var(--pk-rule)!important;border-bottom:0!important;margin:0 2px 0 0!important;
+  background:var(--pk-paper2)!important;color:var(--pk-ink)!important;font:700 13px/1 var(--pk-head)!important;letter-spacing:.05em;text-transform:uppercase;padding:0 12px!important;box-shadow:none!important}
+.tabs .tab::after{content:none!important;display:none!important}
+.tabs .tab.active,.tabs .tab[aria-selected="true"]{background:var(--pk-team)!important;border-color:var(--pk-team)!important;color:#fff!important}
+.tabs .tab-group{flex:0 0 auto;align-self:center;font:400 9px/1.1 var(--pk-pixel)!important;color:var(--pk-team2)!important;text-transform:uppercase;padding:0 6px 0 10px;max-width:84px;white-space:normal;letter-spacing:.02em}
+.tabs .tab-sep{display:none!important}
+.tabs-hint{font:12px/1.4 var(--pk-body)!important;color:var(--pk-ink2)!important;padding:6px 10px!important;border-bottom:1px dotted var(--pk-rule);font-style:normal!important}
+/* everything rounded/dark/neon -> square, printed */
+main.content{padding:10px!important}
+main.content *:not(svg):not(svg *):not(img){border-radius:0!important}
+main.content :is(button,select,input){box-shadow:none}
+main.content button:not(.tab){border:2px solid var(--pk-ink)!important;background:var(--pk-white)!important;color:var(--pk-ink)!important;font-family:var(--pk-head)!important;text-transform:uppercase;letter-spacing:.04em;min-height:40px}
+main.content h2,main.content h3{font-family:var(--pk-head)!important;letter-spacing:.04em}
+main.content table th{background:var(--pk-team2)!important;color:#fff!important;font:700 11px var(--pk-head)!important;letter-spacing:.05em;text-transform:uppercase}
+main.content table tbody tr:nth-child(even)>td{background:var(--pk-zebra)}
+main.content table tbody tr:hover>td{background:var(--pk-hl)!important}
+/* the PRO box: neon-bordered dark card -> black title-bar module */
+.an-proj-box,[class*="an-proj"]{background:var(--pk-white)!important;border:1px solid var(--pk-bar)!important;box-shadow:none!important}
+footer,.site-footer{background:transparent!important;border-top:3px solid var(--pk-bar)!important;color:var(--pk-ink2)!important}
+footer a{color:var(--pk-team)!important}
+/* empty state with a hand-placed sprite */
+.pk-bart-empty{margin:10px 0}
+.an-proj-arrow{border:0!important;background:transparent!important;padding:0 0 0 4px!important}
+/* Day/Night switch in the masthead utility bar: square printed button */
+.pk-util #theme-toggle{display:inline-flex!important;align-items:center;position:static!important;margin:0 0 0 8px;height:22px;padding:0 8px!important;border-radius:0!important;border:1px solid currentColor!important;background:transparent!important;color:inherit!important;font:700 11px/1 var(--pk-head)!important;text-transform:uppercase;letter-spacing:.05em;box-shadow:none!important;cursor:pointer}
+.pk-util #theme-toggle:hover{background:var(--pk-hl)!important;color:var(--pk-ink)!important}
+/* Night: same layout, ink and paper swapped, no neon */
+html body.pk-night{--pk-paper:#161512;--pk-paper2:#22201b;--pk-card:#1c1b17;--pk-ink:#ebe5d4;--pk-ink2:#a9a290;--pk-rule:#3d392f;--pk-bar:#000;
+  --pk-hl:#4a4113;--pk-up:#5cc274;--pk-down:#ff7a72;--pk-white:#1c1b17;--pk-zebra:#201e19;--pk-team2:#1d3a63;color-scheme:dark}
+html body.pk-night main.content table tbody tr:hover>td{color:var(--pk-ink)}
+html body.pk-night a{color:#8fc3ff}
+html body.pk-night footer a{color:#ff8a8f!important}
+/* phones: wide ranking/playoff tables scroll inside their box instead of pushing the page sideways */
+.rk-grid,.rk-grid-team,.rk-grid-pitcher,.po-grid{grid-template-columns:minmax(0,1fr)!important}
+.rk-box,.po-col{min-width:0;max-width:100%;overflow-x:auto}
+/* utility bar: links scroll, the Day/Night switch stays pinned at the right edge */
+.pk-util .pk-wrap{overflow-x:auto;scrollbar-width:none}
+.pk-util .pk-wrap::-webkit-scrollbar{display:none}
+.pk-util #theme-toggle{position:sticky!important;right:0;margin-left:auto;background:var(--pk-bar)!important;flex:0 0 auto}
+@media (max-width:600px){.pk-util .pk-date{display:none}}

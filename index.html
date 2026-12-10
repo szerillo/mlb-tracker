@@ -2493,6 +2493,8 @@ body.embed-mode.embed-futures #tab-futures,
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <link rel="stylesheet" href="/assets/retro.css">
+
+<!-- portal-kit --><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo+Narrow:wght@400;600;700&family=Libre+Franklin:wght@400;600;700&family=Silkscreen&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap"><link rel="stylesheet" href="portal/portal.css?v=1209"><link rel="stylesheet" href="portal/skin.css?v=1209"><!-- /portal-kit -->
 </head>
 <body>
   <script>(function(){try{var p=new URLSearchParams(location.search);var e=p.get('embed');if(!e)return;document.body.classList.add('embed-mode','embed-'+e);if(e==='sbcard'){window.SB_ONLY_PK=p.get('pk');document.body.classList.add('embed-scoreboard');}if(p.get('mobile')==='1'||p.get('m')==='1')document.body.classList.add('force-mobile');var m=p.get('market');if(m){m=m.replace(/[^A-Za-z0-9_-]/g,'');var s=document.createElement('style');s.textContent='#tab-player-futures .pf-section{display:none!important}#tab-player-futures #pf-'+m+'{display:block!important}';(document.head||document.documentElement).appendChild(s);}}catch(_){}})();</script>
@@ -2559,7 +2561,7 @@ body.embed-mode.embed-futures #tab-futures,
             title="What the abbreviations mean"
             style="position:absolute;top:0.7rem;right:3.6rem;">&#9432; Glossary</button>
     <button id="theme-toggle" class="theme-toggle" type="button"
-            title="Toggle light / dark theme">🌗</button>
+            title="Toggle light / dark theme">Day/Night</button>
   </div>
   <div class="tabs" role="tablist">
     <span class="tab-group">Today</span>
@@ -2590,7 +2592,7 @@ body.embed-mode.embed-futures #tab-futures,
     <a class="tab" href="/tracker" role="tab" style="text-decoration:none" onclick="window.location.href='/tracker';return false;">Exp vs Reality</a>
   </div>
   <div class="tabs-hint">
-    Tip · click any game row to open a quick modal · tabs (↗) go deeper · use <code>←</code> / <code>→</code> inside the modal to scroll through games.
+    Tip · click any game row to open a quick modal · use <code>←</code> / <code>→</code> inside the modal to scroll through games.
   </div>
 </header>
 
@@ -2630,7 +2632,7 @@ body.embed-mode.embed-futures #tab-futures,
     <div class="an-proj-banner">
       <span class="an-proj-lbl">Today's projections</span>
       <a class="an-proj-link" href="https://www.actionnetwork.com/mlb/projections" target="_blank" rel="noopener">
-        Action Network PRO <span class="an-proj-arrow">↗</span>
+        Action Network PRO <span class="an-proj-arrow">&rsaquo;</span>
       </a>
       <span class="an-proj-note">Full PRO projections for upcoming games live at the link above. Here on the scoreboard we reveal PRO projection accuracy and post-game win expectancy as each game finals.</span>
     </div>
@@ -9882,7 +9884,7 @@ async function renderWinprobTab() {
     }
     const sel = (pk === String(WINPROB_SELECTED)) ? " selected" : "";
     return `<div class="wp-game-card${sel}${lucky ? " wp-lucky" : ""}" data-pk="${pk}">
-      <div class="wpg-matchup">${away} @ ${home}${lucky ? ` <span class="wpg-luck" title="${luckTip}">🍀</span>` : ""}</div>
+      <div class="wpg-matchup">${away} @ ${home}${lucky ? ` <span class="wpg-luck" title="${luckTip}">Luck</span>` : ""}</div>
       <div class="wpg-score">${aR != null ? aR : "—"}–${hR != null ? hR : "—"}</div>
       ${aE != null && hE != null ? `<div class="wpg-exp">xR ${aE}–${hE}</div>` : ""}
       ${wpChip}
@@ -10003,7 +10005,7 @@ function renderWinprobDetail(game, winprobData, dateLabel) {
       const actualW = aRn > hRn ? away : home;
       const deservedW = adN > hdN ? away : home;
       if (actualW !== deservedW) {
-        luckBanner = `<div class="wp-luck-banner">🍀 <b>Lucky win.</b> ${actualW} won the game, but ${deservedW} deserved it on contact quality — deserved <b>${adN.toFixed(1)}–${hdN.toFixed(1)}</b> vs actual <b>${aRn}–${hRn}</b>.</div>`;
+        luckBanner = `<div class="wp-luck-banner"><b>Lucky win.</b> ${actualW} won the game, but ${deservedW} deserved it on contact quality — deserved <b>${adN.toFixed(1)}–${hdN.toFixed(1)}</b> vs actual <b>${aRn}–${hRn}</b>.</div>`;
       }
     }
   }
@@ -11700,5 +11702,7 @@ body.force-mobile .sp-ls { font-size: 0.66rem; }
 }
 body.force-mobile .m-sp-grid, body.force-mobile .m-lineup-grid, body.force-mobile .m-split, body.force-mobile .m-env-row { grid-template-columns: minmax(0,1fr) !important; }
 </style>
-<script>/* Alts dropdown persistence: keep open Alts open across scoreboard re-renders */(function(){var OPEN=new Set(),t=null;document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.pm-alts-btn');if(!b)return;var c=b.closest('[data-pk]'),pk=c&&c.getAttribute('data-pk');if(!pk)return;setTimeout(function(){var w=b.closest('.pm-alts-wrap'),p=w&&w.querySelector('.pm-alts-panel');if(p&&p.classList.contains('open'))OPEN.add(pk);else OPEN.delete(pk);},0);},true);function reapply(){OPEN.forEach(function(pk){var c=document.querySelector('[data-pk="'+pk+'"]');if(!c)return;var p=c.querySelector('.pm-alts-panel'),b=c.querySelector('.pm-alts-btn');if(p&&!p.classList.contains('open')){p.classList.add('open');if(b)b.classList.add('on');}});}new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].addedNodes&&ms[i].addedNodes.length){clearTimeout(t);t=setTimeout(reapply,180);break;}}}).observe(document.body,{childList:true,subtree:true});})();</script></body>
+<script>/* Alts dropdown persistence: keep open Alts open across scoreboard re-renders */(function(){var OPEN=new Set(),t=null;document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.pm-alts-btn');if(!b)return;var c=b.closest('[data-pk]'),pk=c&&c.getAttribute('data-pk');if(!pk)return;setTimeout(function(){var w=b.closest('.pm-alts-wrap'),p=w&&w.querySelector('.pm-alts-panel');if(p&&p.classList.contains('open'))OPEN.add(pk);else OPEN.delete(pk);},0);},true);function reapply(){OPEN.forEach(function(pk){var c=document.querySelector('[data-pk="'+pk+'"]');if(!c)return;var p=c.querySelector('.pm-alts-panel'),b=c.querySelector('.pm-alts-btn');if(p&&!p.classList.contains('open')){p.classList.add('open');if(b)b.classList.add('on');}});}new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].addedNodes&&ms[i].addedNodes.length){clearTimeout(t);t=setTimeout(reapply,180);break;}}}).observe(document.body,{childList:true,subtree:true});})();</script>
+<!-- portal-kit --><script src="portal/pk-icons.js?v=1209"></script><script src="portal/portal-kit.js?v=1209"></script><script src="portal/skin.js?v=1209"></script><!-- /portal-kit -->
+</body>
 </html>

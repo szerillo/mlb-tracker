@@ -1,0 +1,138 @@
+/* PORTAL KIT v1 (Dec 8 2026) - shared look for Sean's tools: Fight Form, sharp tracker, BARTOLO, and the Ledger if its Builder wants it.
+   Lane: late-90s / early-00s sports portal (Yahoo Sports, old ESPN, Page 2). Follows research/design_refs/DESIGN_DIRECTION_2026-12-08.md.
+   Every class is prefixed pk- so it never collides with a site's own CSS. Set --pk-team / --pk-team2 per site (see the tokens below).
+   Mobile first: base rules are for 390px; the 760px+ block scales up. No rounded-shadow cards, no gradients-as-decoration, no glow. */
+
+:root{
+  /* paper + ink */
+  --pk-paper:#f4f1e8;   /* newsprint */
+  --pk-paper2:#e9e4d6;  /* zebra / module body tint */
+  --pk-card:#fbf8ef;    /* card stock */
+  --pk-ink:#151412;
+  --pk-ink2:#5d5a52;
+  --pk-rule:#c9c2ae;
+  --pk-bar:#111111;     /* module title bars, top utility bar */
+  /* team colors: each site overrides these two */
+  --pk-team:#b5121b;    /* primary */
+  --pk-team2:#0c2340;   /* secondary */
+  --pk-gold:#c99a2e;    /* foil / stamp accent */
+  --pk-up:#1d6b2f;      /* positive numbers */
+  --pk-down:#b5121b;    /* negative numbers */
+  --pk-hl:#fff1a8;      /* highlighter */
+  /* type */
+  --pk-head:"Archivo Narrow","Arial Narrow",Arial,sans-serif;
+  --pk-display:"Archivo Black","Arial Black",Impact,sans-serif;
+  --pk-body:"Libre Franklin","Franklin Gothic Book",Arial,sans-serif;
+  --pk-serif:"Source Serif 4",Georgia,serif;
+  --pk-pixel:"Silkscreen","Courier New",monospace;
+  --pk-tap:44px;
+}
+
+/* ---------- base helpers ---------- */
+.pk-root{background:var(--pk-paper);color:var(--pk-ink);font:14px/1.4 var(--pk-body);text-align:left}
+.pk-num{font-variant-numeric:tabular-nums lining-nums}
+.pk-up{color:var(--pk-up)} .pk-down{color:var(--pk-down)}
+.pk-unit{font:600 .72em var(--pk-head);letter-spacing:.04em;color:var(--pk-ink2);margin-left:1px;text-transform:uppercase}
+.pk-wrap{max-width:1180px;margin:0 auto;padding:0 10px}
+.pk-px{image-rendering:pixelated;shape-rendering:crispEdges;display:inline-block;vertical-align:-3px;width:16px;height:16px}
+.pk-px.x2{width:32px;height:32px;vertical-align:middle}
+
+/* ---------- MASTHEAD ---------- */
+.pk-mast{background:var(--pk-paper);border-bottom:3px solid var(--pk-bar);text-align:left}
+.pk-util{background:var(--pk-bar);color:#e9e4d6;font:600 11px/1 var(--pk-head);letter-spacing:.06em;text-transform:uppercase}
+.pk-util .pk-wrap{display:flex;gap:12px;align-items:center;min-height:26px;overflow:hidden;white-space:nowrap}
+.pk-util a{color:#e9e4d6;text-decoration:none}
+.pk-util a:hover{color:var(--pk-hl)}
+.pk-util .pk-date{margin-left:auto;color:#a9a493}
+.pk-logo-row{display:flex;align-items:center;gap:10px;padding:8px 0 6px}
+.pk-logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--pk-ink);min-height:var(--pk-tap)}
+.pk-logo:hover{text-decoration:none}
+/* 90s wordmark: heavy italic, team-color block behind, hard offset shadow (no blur = print offset, not glow) */
+.pk-word{font:italic 400 27px/0.95 var(--pk-display);letter-spacing:-.01em;text-transform:uppercase;color:#fff;background:var(--pk-team);
+  padding:4px 10px 5px 8px;transform:skewX(-8deg);box-shadow:4px 4px 0 var(--pk-team2);display:inline-block}
+.pk-word>span{display:inline-block;transform:skewX(8deg)}
+.pk-word em{font-style:inherit;color:var(--pk-hl)}
+.pk-tagline{font:600 12px/1.25 var(--pk-head);color:var(--pk-ink2);text-transform:uppercase;letter-spacing:.03em;max-width:24ch}
+.pk-stripes{height:6px;background:linear-gradient(var(--pk-team) 0 2px,var(--pk-paper) 2px 4px,var(--pk-team2) 4px 6px)} /* hard-stop uniform stripes, not a fade */
+
+/* ---------- SCORE STRIP ---------- */
+.pk-strip{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;background:var(--pk-bar);border-bottom:1px solid #000;max-width:100%}
+.pk-strip-label{flex:0 0 auto;display:flex;align-items:center;padding:0 8px;background:var(--pk-team);color:#fff;font:400 10px/1.1 var(--pk-pixel);text-transform:uppercase;max-width:76px}
+.pk-score{flex:0 0 auto;min-width:118px;padding:5px 8px 6px;border-right:1px solid #333;color:#efeadc;font:12px/1.3 var(--pk-body);text-decoration:none;display:block}
+a.pk-score:hover{background:#262626;text-decoration:none}
+.pk-score .pk-st{display:block;font:400 9px/1 var(--pk-pixel);color:var(--pk-gold);text-transform:uppercase;margin-bottom:3px;letter-spacing:.02em}
+.pk-score .pk-ln{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.pk-score .pk-ln b{font:700 12px var(--pk-head);letter-spacing:.03em;text-transform:uppercase}
+
+/* ---------- SECTION TABS ---------- */
+.pk-tabs{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;border-bottom:3px solid var(--pk-team);background:var(--pk-paper);padding:6px 6px 0;max-width:100%}
+.pk-tabs::-webkit-scrollbar{display:none}
+.pk-tab{flex:0 0 auto;display:flex;align-items:center;min-height:var(--pk-tap);padding:0 12px;margin-right:2px;
+  background:var(--pk-paper2);border:1px solid var(--pk-rule);border-bottom:0;color:var(--pk-ink);
+  font:700 13px/1 var(--pk-head);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.pk-tab:hover{background:#fff;text-decoration:none}
+.pk-tab.on,.pk-tab[aria-selected="true"]{background:var(--pk-team);border-color:var(--pk-team);color:#fff}
+
+/* ---------- MODULE (black title-bar box, Portal 2002) ---------- */
+.pk-mod{border:1px solid var(--pk-bar);background:#fff;margin:0 0 14px}
+.pk-mod>h2,.pk-modhd{margin:0;display:flex;align-items:center;gap:8px;background:var(--pk-bar);color:#fff;
+  font:700 14px/1 var(--pk-head);letter-spacing:.06em;text-transform:uppercase;padding:7px 8px;border-left:8px solid var(--pk-team)}
+.pk-mod>h2 small,.pk-modhd small{margin-left:auto;font:600 11px var(--pk-head);color:#bdb7a5;text-transform:none;letter-spacing:0}
+.pk-modbd{padding:8px}
+
+/* ---------- STAT TABLE (agate) + CARD-BACK TABLE ---------- */
+.pk-tw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.pk-table{width:100%;border-collapse:collapse;font:12.5px/1.25 var(--pk-body);font-variant-numeric:tabular-nums}
+.pk-table th{background:var(--pk-team2);color:#fff;font:700 11px/1.1 var(--pk-head);letter-spacing:.05em;text-transform:uppercase;text-align:right;padding:5px 6px;white-space:nowrap}
+.pk-table td{padding:5px 6px;border-bottom:1px solid var(--pk-rule);text-align:right;white-space:nowrap}
+.pk-table th:first-child,.pk-table td:first-child{text-align:left}
+.pk-table tbody tr:nth-child(even) td{background:#f7f4ea}
+.pk-table tbody tr:hover td{background:var(--pk-hl)}
+.pk-table caption{caption-side:top;text-align:left;font:600 11px var(--pk-head);color:var(--pk-ink2);padding:4px 0;text-transform:uppercase;letter-spacing:.04em}
+/* card back: like a 1990 Topps/Fleer reverse - card-stock, bordered, red header cells, cartoon box */
+.pk-cardback{background:var(--pk-card);border:6px solid var(--pk-team2);outline:2px solid var(--pk-gold);outline-offset:-10px;padding:12px 10px 10px}
+.pk-cardback .pk-cb-head{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--pk-ink);padding-bottom:4px;margin-bottom:6px}
+.pk-cardback .pk-cb-no{font:400 11px var(--pk-pixel);background:var(--pk-team);color:#fff;padding:3px 5px}
+.pk-cardback .pk-cb-name{font:italic 400 18px/1 var(--pk-display);text-transform:uppercase}
+.pk-cardback .pk-cb-bio{font:11px/1.35 var(--pk-body);color:var(--pk-ink2);margin:0 0 6px}
+.pk-cardback .pk-table th{background:var(--pk-team)}
+.pk-cardback .pk-table td{border-bottom:1px dotted var(--pk-ink2)}
+.pk-cardback .pk-table tbody tr:nth-child(even) td{background:transparent}
+.pk-cardback .pk-table tr.pk-total td{border-top:2px solid var(--pk-ink);font-weight:700}
+.pk-cartoon{display:flex;gap:8px;align-items:center;border:2px solid var(--pk-ink);background:#fff;padding:6px;margin-top:8px;font:12px/1.3 var(--pk-body)}
+
+/* ---------- VERDICT STAMP ---------- */
+.pk-stamp{display:inline-block;font:400 12px/1 var(--pk-pixel);text-transform:uppercase;letter-spacing:.06em;color:var(--pk-down);
+  border:3px double currentColor;padding:4px 7px 3px;transform:rotate(-4deg);background:transparent;white-space:nowrap}
+.pk-stamp.play{color:var(--pk-up)} .pk-stamp.pass{color:var(--pk-ink2)} .pk-stamp.lean{color:#9a6a00} .pk-stamp.hot{color:var(--pk-down)}
+.pk-stamp.big{font-size:18px;padding:7px 12px 6px;border-width:5px}
+
+/* ---------- TEAM-COLOR CHIP ---------- */
+.pk-chip{display:inline-flex;align-items:stretch;border:1px solid var(--pk-ink);font:700 11px/1 var(--pk-head);text-transform:uppercase;letter-spacing:.04em;vertical-align:middle;white-space:nowrap;background:#fff}
+.pk-chip i{width:6px;background:var(--c1,var(--pk-team));border-right:3px solid var(--c2,var(--pk-team2))}
+.pk-chip b{padding:3px 5px;font-weight:700}
+
+/* ---------- small pieces ---------- */
+.pk-kicker{font:400 10px/1 var(--pk-pixel);text-transform:uppercase;color:var(--pk-team);letter-spacing:.04em}
+.pk-hed{font:700 22px/1.1 var(--pk-serif);margin:4px 0 6px}
+.pk-dek{font:14px/1.45 var(--pk-serif);color:var(--pk-ink2);margin:0 0 8px}
+.pk-btn{display:inline-flex;align-items:center;gap:6px;min-height:var(--pk-tap);padding:0 14px;border:2px solid var(--pk-ink);background:var(--pk-hl);color:var(--pk-ink);
+  font:700 13px/1 var(--pk-head);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;box-shadow:3px 3px 0 var(--pk-ink);cursor:pointer}
+.pk-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pk-ink)}
+.pk-list{list-style:none;margin:0;padding:0}
+.pk-list li{border-bottom:1px dotted var(--pk-rule);padding:7px 0;display:flex;gap:8px;align-items:baseline}
+.pk-list li::before{content:"";flex:0 0 6px;height:6px;background:var(--pk-team);transform:translateY(-2px)}
+.pk-empty{border:2px dashed var(--pk-rule);padding:14px;text-align:left;font:13px var(--pk-body);color:var(--pk-ink2);display:flex;gap:10px;align-items:center}
+.pk-foot{border-top:3px solid var(--pk-bar);margin-top:20px;padding:10px 0 30px;font:11px/1.5 var(--pk-body);color:var(--pk-ink2)}
+
+/* ---------- desktop scale-up ---------- */
+@media (min-width:760px){
+  .pk-wrap{padding:0 16px}
+  .pk-word{font-size:40px;padding:6px 16px 7px 12px;box-shadow:6px 6px 0 var(--pk-team2)}
+  .pk-tagline{max-width:none;font-size:13px}
+  .pk-logo-row{padding:12px 0 10px;gap:16px}
+  .pk-score{min-width:140px}
+  .pk-tab{padding:0 16px}
+  .pk-table{font-size:13px}
+  .pk-cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start}
+}
