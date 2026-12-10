@@ -34,12 +34,18 @@ def _load_bp_key():
     return k
 
 
-KEY = _load_bp_key()
+KEY = None   # loaded on the first BettingPros request (12/9: importing this module without the key must not exit; UFC 6143852)
+
+
+def _key():
+    global KEY
+    if KEY is None: KEY = _load_bp_key()
+    return KEY
 YEAR=datetime.date.today().year
 ABBR={"WSH":"WAS","CWS":"CHW","AZ":"ARI","SF":"SF","SD":"SD","TB":"TB","KC":"KC"}  # normalize BP -> tool
 
 def api(u):
-    return json.load(urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":UA,"x-api-key":KEY,"Accept":"application/json"}),timeout=30))
+    return json.load(urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":UA,"x-api-key":_key(),"Accept":"application/json"}),timeout=30))
 def all_offers(mid):
     out=[]; page=1
     while True:
