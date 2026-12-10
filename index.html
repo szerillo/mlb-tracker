@@ -10994,6 +10994,16 @@ function _futPct(v) {
 function renderFuturesContent(root) {
   const data = TEAM_FUTURES;
   if (!data || !data.teams) { root.innerHTML = `<div class="empty">No data.</div>`; return; }
+  // Offseason guard (Dec 10): from November on, the season that matters is next year's. If the file still holds the finished season,
+  // don't present it as current win totals: show a notice, with the old numbers one click away and labelled as final.
+  const _now = new Date(), _tgt = _now.getMonth() >= 10 ? _now.getFullYear() + 1 : _now.getFullYear(), _ds = +data.season || 0;
+  if (_ds && _ds < _tgt && !window.__ftShowFinal) {
+    root.innerHTML = `<div class="empty" style="text-align:left;max-width:640px;margin:1rem auto"><b>${_tgt} win totals aren't posted yet.</b><br>` +
+      `The ${_ds} season is over, so there are no ${_tgt} projections or lines on this tab yet. It fills in once ${_tgt} projections and win-total lines are out.` +
+      `<br><button type="button" class="cf-tab" style="margin-top:.6rem" onclick="window.__ftShowFinal=true;renderFuturesContent(document.getElementById('futures-root'))">Show final ${_ds} numbers</button></div>`;
+    return;
+  }
+  const _finalNote = _ds && _ds < _tgt ? `<div class="po-note" style="margin:.4rem 0;font-weight:600">Final ${_ds} numbers (season over). These are not ${_tgt} projections.</div>` : '';
   const teams = Object.values(data.teams);
   const divs = {};
   teams.forEach(t => { (divs[t.division] = divs[t.division] || []).push(t); });
@@ -11187,7 +11197,7 @@ function renderFuturesContent(root) {
   const ftFairSrc = (FTSRC==='bartolo')
     ? 'BARTOLO projection — season sim with the v2 October engine for WS (matches the Playoff Futures board)'
     : 'composite projection (6-system blend)';
-  root.innerHTML = `
+  root.innerHTML = _finalNote + `
     <div class="cf-tabs" role="tablist"><button type="button" data-g="wintotal">Win Total</button><button type="button" data-g="division" class="active">Division</button><button type="button" data-g="playoffs">Playoffs</button><button type="button" data-g="ws">World Series</button></div><div class="ft-header">
       <div>${ftSeg}<b>Team Futures · ${ftTitle}</b></div>
       <div class="ft-meta">Projections: ${genAt} · Odds: ${oddsAt}</div>
