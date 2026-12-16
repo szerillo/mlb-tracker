@@ -39,4 +39,27 @@
     // team-color piping on each box
     strip.querySelectorAll('.pk-score').forEach((el, i) => { const c = PK.MLB[teams[i].abbr]; if (c) el.style.borderTop = `4px solid ${c[0]}`; });
   }).catch(() => {});
+  // STAGED (branch bartolo-strip-1216, Dec 16): results strip. Prior days' locked pregame expected runs vs the actual final,
+  // newest first, one box per game plus a day summary box. Data: data/results_strip_2026.json (scripts/build_results_strip_2026.py).
+  // Colorblind-safe: hit = blue circle + "HIT", miss = orange cross + "MISS" (shape + word, never color alone).
+  const bsSlot = PK.mount(document.querySelector('.pk-mast'), '<div class="bs-slot"></div>', 'after'); // fixed spot below the 2026-final strip
+  fetch('data/results_strip_2026.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
+    if (!d.days || !d.days.length || !bsSlot) return;
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const md = s => new Date(s + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    const ln = (l, v, cls) => `<span class="pk-ln"><b>${esc(l)}</b><span${cls ? ` class="${cls}"` : ''}>${v}</span></span>`;
+    const mark = hit => hit ? '<span class="bs-hit" title="Expected winner won">&#9679; HIT</span>' : '<span class="bs-miss" title="Expected winner lost">&#10005; MISS</span>';
+    const team = (ab, exp, act, fav) => ln(ab + (fav ? ' ▸' : ''), `<i class="bs-exp">${exp.toFixed(1)}</i> <span class="bs-arrow">&rarr;</span> <strong>${act}</strong>`);
+    let html = '';
+    for (const day of d.days) {
+      html += `<div class="pk-score bs-day"><span class="pk-st">${esc(md(day.date))} &middot; day</span>${ln('Games', day.n)}${ln('Exp. winner won', day.hits + ' of ' + day.n)}${ln('Total off by', day.total_err.toFixed(1) + ' R')}</div>`;
+      for (const g of day.games) {
+        html += `<div class="pk-score bs-game" title="Expected runs (pregame) → actual runs. ▸ = expected winner."><span class="pk-st">${esc(md(day.date))} &middot; final</span>`
+          + team(g.away, g.exp_away, g.act_away, g.exp_winner === 'away') + team(g.home, g.exp_home, g.act_home, g.exp_winner === 'home')
+          + `<span class="pk-ln bs-res">${mark(g.hit)}</span></div>`;
+      }
+    }
+    const nav = `<nav class="pk-strip bs-strip" data-pk="strip" aria-label="2026 results: expected runs before each game vs the final score"><span class="pk-strip-label">2026 exp. runs vs final</span>${html}</nav>`;
+    PK.mount(bsSlot, nav, 'inside');
+  }).catch(() => {});
 })();
