@@ -775,7 +775,7 @@ function render(){
       ? "<b>Playoff Fit</b>: my October model of how each roster and staff fits a short series."
       : projSrc==='gamesim'
       ? "<b>Game Sim</b>: the bracket played game by game, with the real starter each game and projected October lineups."
-      : "<b>Composite</b>: equal-weight blend of PECOTA, FanGraphs, ATC, THE BAT, OOPSY, plus my Playoff Fit and Game Sim.")
+      : "<b>Composite</b>: the BARTOLO projection, a blend of several public projection systems plus my Playoff Fit and Game Sim.")
       + ` <a class="methlink" href="javascript:void(0)" onclick="openMeth('${projSrc}',event)">Methodology</a>`;
     document.getElementById('footnote').textContent = projSrc==='mine'
       ? 'Odds to win each round · tap a header to sort · Model 70%+ series favourites have won 11 of 14 (2016-25) at a market average of 65%.'
@@ -919,7 +919,7 @@ const METH={
   mine:{tag:'Playoff Fit',title:'Built for October',
     body:`<p>My October-specific team model. It scores how each roster and pitching staff fits tournament baseball, calibrated on past postseasons and validated against real playoff series results and market prices. I screened a large set of candidate metrics and narrowed them to the <b>four components</b> that have most driven playoff success:</p><ul><li><b>Lineup quality</b>, lineup xwOBA</li><li><b>Lineup contact</b>, strikeout avoidance (K%)</li><li><b>Team defense</b>, Outs Above Average</li><li><b>Starting rotation</b>, October-weighted rotation strength</li></ul>`},
   blend:{tag:'Composite',title:'The wisdom of the crowd',
-    body:`<p>An equal-weight blend of several independent forecasts (PECOTA, FanGraphs, ATC, THE BAT, OOPSY) alongside my own Game Sim and Playoff Fit projections. No single model dominates; the blend smooths out any one system's blind spot, which has proven the most reliable way to calibrate preseason win-total projections.</p>`}
+    body:`<p>The BARTOLO projection: a blend of several public projection systems alongside my own Game Sim and Playoff Fit projections. No single model dominates; the blend smooths out any one system's blind spot, which has proven the most reliable way to calibrate preseason win-total projections.</p>`}
 };
 let methSel='mine';
 function openMeth(model,ev){

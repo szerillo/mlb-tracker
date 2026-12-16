@@ -1223,8 +1223,8 @@
        padding: 0.85rem 1.1rem; border-top: 1px solid var(--border);
        color: var(--muted); font-size: 0.72rem; line-height: 1.55; font-style: italic;">
     <strong style="color: var(--text); font-style: normal; letter-spacing: 0.04em;">Methodology notes</strong> ·
-    wRC+ vs RHP / LHP are <b>weighted 3-year multi-year averages</b> (FanGraphs splits
-    leaderboard, Total = most recent 3 seasons) with empirical-Bayes shrinkage toward
+    wRC+ vs RHP / LHP are <b>weighted 3-year multi-year averages</b> (public splits
+    leaderboard, most recent 3 seasons) with empirical-Bayes shrinkage toward
     league mean (k=100 PAs) so small-sample rookies/call-ups don't skew rankings.
     Team avg wRC+ shown on Lineup pills is PA-weighted by batting-order slot. Full
     methodology index coming — ping <a href="https://twitter.com/SeanZerillo" target="_blank"
@@ -1253,7 +1253,7 @@
   <a href="https://statsapi.mlb.com" target="_blank" rel="noopener">MLB Stats API</a> (schedule, officials, rosters, lineups) ·
   <a href="https://baseballsavant.mlb.com/leaderboard/statcast-park-factors" target="_blank" rel="noopener">Baseball Savant</a> park factors (3-year rolling) ·
   <a href="https://umpscorecards.com" target="_blank" rel="noopener">UmpScorecards</a> umpire offense adjustment ·
-  ATC / ZIPS / Steamer projections (hitters + pitchers).
+  several public projection systems (hitters + pitchers).
   <br>
   Runs PF is Savant's 3-yr rolling run-scoring index, displayed as ±% vs. league. Weather is a blended runs adjustment derived from the <a href="https://www.weather.gov/" target="_blank" rel="noopener">NWS</a> hourly forecast. HP umpires project forward via crew rotation (today's HP = yesterday's 1B in a series).
 </footer>
@@ -2716,8 +2716,8 @@ function renderLineupTable(side, opts={}) {
     <th class="right" style="width:46px;" title="Savant barrel rate — raw %. Elite ≥12%, MLB avg ~8%.">Brl%</th>${kbbHeaders}
     ${wobaHeader}
     <th class="right" style="width:50px;" title="Projected OPS">OPS</th>
-    <th class="right" style="width:42px;" title="Projected wRC+ vs. RHP (Steamer)">vR</th>
-    <th class="right" style="width:42px;" title="Projected wRC+ vs. LHP (Steamer)">vL</th>
+    <th class="right" style="width:42px;" title="Projected wRC+ vs. RHP (BARTOLO projection)">vR</th>
+    <th class="right" style="width:42px;" title="Projected wRC+ vs. LHP (BARTOLO projection)">vL</th>
     <th class="center" style="width:40px;" title="Fielding qualifier (+/−) vs. average">DEF</th>
     <th class="center" style="width:40px;" title="Baserunning qualifier (+/−) — boosted by elite Savant sprint speed">BSR</th>
   </tr></thead><tbody>${rowsHTML}</tbody></table>`;
@@ -3071,7 +3071,7 @@ function renderPitcherDeepSP(spName, teamName) {
   // Back-compat: if none of the per-system projections are present, fall back
   // to the legacy fip_proj field so caches still render something useful.
   const projPillsFinal = projPills || (s?.fip_proj != null
-    ? pill("pFIP", s.fip_proj, thr.fip, false, "", "Projected FIP (legacy ATC dump; lower=better)")
+    ? pill("pFIP", s.fip_proj, thr.fip, false, "", "Projected FIP (lower=better)")
     : '');
   // Pitch Models — STF+ / LOC+ / PIT+ (100 = avg), then botERA.
   const modelChips = [

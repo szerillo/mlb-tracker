@@ -2748,8 +2748,8 @@ body.embed-mode.embed-futures #tab-futures,
        padding: 0.85rem 1.1rem; border-top: 1px solid var(--border);
        color: var(--muted); font-size: 0.72rem; line-height: 1.55; font-style: italic;">
     <strong style="color: var(--text); font-style: normal; letter-spacing: 0.04em;">Methodology notes</strong> ·
-    wRC+ vs RHP / LHP are <b>weighted 3-year multi-year averages</b> (FanGraphs splits
-    leaderboard, Total = most recent 3 seasons) with empirical-Bayes shrinkage toward
+    wRC+ vs RHP / LHP are <b>weighted 3-year multi-year averages</b> (public splits
+    leaderboard, most recent 3 seasons) with empirical-Bayes shrinkage toward
     league mean (k=100 PAs) so small-sample rookies/call-ups don't skew rankings.
     Team avg wRC+ shown on Lineup pills is PA-weighted by batting-order slot. Full
     methodology index coming — ping <a href="https://twitter.com/SeanZerillo" target="_blank"
@@ -2790,7 +2790,7 @@ body.embed-mode.embed-futures #tab-futures,
   <a href="https://statsapi.mlb.com" target="_blank" rel="noopener">MLB Stats API</a> (schedule, officials, rosters, lineups) ·
   <a href="https://baseballsavant.mlb.com/leaderboard/statcast-park-factors" target="_blank" rel="noopener">Baseball Savant</a> park factors (3-year rolling) ·
   <a href="https://umpscorecards.com" target="_blank" rel="noopener">UmpScorecards</a> umpire offense adjustment ·
-  ATC / ZIPS / Steamer projections (hitters + pitchers).
+  several public projection systems (hitters + pitchers).
   <br>
   Runs PF is Savant's 3-yr rolling run-scoring index, displayed as ±% vs. league. Weather is a blended runs adjustment derived from the <a href="https://www.weather.gov/" target="_blank" rel="noopener">NWS</a> hourly forecast. HP umpires project forward via crew rotation (today's HP = yesterday's 1B in a series).
   </div>
@@ -4062,7 +4062,7 @@ const GLOSSARY = [
     ['xFIP','Expected Fielding-Independent Pitching; an ERA estimate that normalizes home-run rate.'],
     ['SIERA','Skill-Interactive ERA; folds in strikeouts, walks and batted-ball type.'],
     ['xERA','Statcast Expected ERA, from contact quality allowed.'],
-    ['botERA','FanGraphs PitchingBot ERA, a pitch-model run estimate.'],
+    ['botERA','PitchingBot ERA, a public pitch-model run estimate.'],
     ['Stuff+','Pitch-quality model (velocity + movement). <b>100 = league average</b>, higher is better.'],
     ['FBv','Average fastball velocity (mph).'],
     ['K% / BB%','Strikeout rate / walk rate.'],
@@ -6346,7 +6346,7 @@ function renderLineupTable(side, opts={}) {
     <th class="center lu-pos" style="width:30px;">Pos</th>
     <th class="center" style="width:18px;">B</th>
     <th class="left">Player</th>
-    <th class="right" style="width:52px;" title="Projected wRC+ vs the opposing starter's hand (Steamer 3-yr splits). 100 = league avg.">${wrcHdr}</th>
+    <th class="right" style="width:52px;" title="Projected wRC+ vs the opposing starter's hand (BARTOLO projection, 3-yr splits). 100 = league avg.">${wrcHdr}</th>
     <th class="center" style="width:34px;" title="Contact grade vs MLB — K% vs the MLB-hitter distribution (10% → A+, 22% → C+, 35% → D−). Lower K% = better contact.">CON</th>
     <th class="center" style="width:34px;" title="Power grade vs MLB — barrel / hard-hit / xSLG / xISO / bat-speed percentiles. C ≈ avg.">PWR</th>
     <th class="center" style="width:34px;" title="Eye / patience grade vs MLB — BB% + chase percentiles. C ≈ avg.">EYE</th>
@@ -6716,9 +6716,9 @@ function renderPitcherDeepSP(spName, teamName) {
     const _lo = Math.min(..._pv), _hi = Math.max(..._pv);
     const _avg = _pv.reduce((a, b) => a + b, 0) / _pv.length;
     const _rng = _pv.length > 1 ? ` <span style="opacity:.65;font-weight:400">(${_lo.toFixed(2)}–${_hi.toFixed(2)})</span>` : '';
-    projPillsFinal = `<span class="pt-pill" title="${_pv.length}-system ROS FIP (ATC/BatX/OOPSY/ZiPS) — avg ${_avg.toFixed(2)}, range ${_lo.toFixed(2)}–${_hi.toFixed(2)}"><span class="lbl">Proj</span><span class="val ${tierCls(_avg, thr.fip, false)}">${_avg.toFixed(2)}${_rng}</span></span>`;
+    projPillsFinal = `<span class="pt-pill" title="${_pv.length}-system rest-of-season FIP projection — avg ${_avg.toFixed(2)}, range ${_lo.toFixed(2)}–${_hi.toFixed(2)}"><span class="lbl">Proj</span><span class="val ${tierCls(_avg, thr.fip, false)}">${_avg.toFixed(2)}${_rng}</span></span>`;
   } else if (s?.fip_proj != null) {
-    projPillsFinal = pill("pFIP", s.fip_proj, thr.fip, false, "", "Projected FIP (legacy ATC dump; lower=better)");
+    projPillsFinal = pill("pFIP", s.fip_proj, thr.fip, false, "", "Projected FIP (lower=better)");
   }
   // Pitch Models — STF+ / LOC+ / PIT+ (100 = avg), then botERA.
   const modelChips = [
@@ -7226,7 +7226,7 @@ function renderSPStatRows(s, thr) {
     var _avg = _pv.reduce(function(a,b){return a+b;},0)/_pv.length;
     projections = chip("Proj", _avg, tier(_avg, fipB, false),
       function(v){ return v.toFixed(2) + (_pv.length>1 ? " (" + _lo.toFixed(2) + "–" + _hi.toFixed(2) + ")" : ""); },
-      _pv.length + "-system ROS FIP (ATC/BatX/OOPSY/ZiPS) — avg " + _avg.toFixed(2) + ", range " + _lo.toFixed(2) + "–" + _hi.toFixed(2));
+      _pv.length + "-system rest-of-season FIP projection — avg " + _avg.toFixed(2) + ", range " + _lo.toFixed(2) + "–" + _hi.toFixed(2));
   } else if (s.fip_proj != null) {
     projections = chip("Proj", s.fip_proj, tier(s.fip_proj, fipB, false), n2, "Projected FIP");
   }
@@ -8863,7 +8863,7 @@ function renderSPRankings(pitchers, nameToTeam) {
       <td title="Rolling SIERA — IP-anchored window (≥20 IP / ≈5 starts SP, more appearances for RP)">${fmt(p.metrics.siera)}</td>
       <td>${fmt(p.metrics.xera)}</td>
       <td>${fmt(p.metrics.bot)}</td>
-      <td title="Rest-of-season FIP projection — live blend of FG's ATC / BatX / OOPSY / ZiPS, updated nightly. Anchors against small-sample noise.">${fmt(p.metrics.proj)}</td>
+      <td title="Rest-of-season FIP projection — blend of several public projection systems, updated nightly. Anchors against small-sample noise.">${fmt(p.metrics.proj)}</td>
       <td>${fmtPct(p.metrics.kbb)}</td>
     </tr>`;
   }).join("");
@@ -8883,7 +8883,7 @@ function renderSPRankings(pitchers, nameToTeam) {
       <th title="Rolling SIERA — IP-anchored window (≥20 IP)">SIERA</th>
       <th title="Statcast xERA — season-to-date">xERA</th>
       <th title="FG Pitcher Bot ERA — season-to-date">botERA</th>
-      <th title="Rest-of-season FIP projection (FG ATC / BatX / OOPSY / ZiPS blend, updated nightly)">Proj</th>
+      <th title="Rest-of-season FIP projection (blend of several public projection systems, updated nightly)">Proj</th>
       <th title="Strikeout rate minus walk rate — best single forward indicator (shown for context, not in wFIP)">K-BB%</th>
     </tr></thead>
     <tbody>${rows || `<tr><td colspan="10" class="rk-empty">${emptyMsg}</td></tr>`}</tbody>
@@ -8962,7 +8962,7 @@ function renderReliverRankings(pitchers, nameToTeam) {
       <td title="Rolling SIERA — IP-anchored window (≥20 IP / ≈5 starts SP, more appearances for RP)">${fmt(p.metrics.siera)}</td>
       <td>${fmt(p.metrics.xera)}</td>
       <td>${fmt(p.metrics.bot)}</td>
-      <td title="Rest-of-season FIP projection — live blend of FG's ATC / BatX / OOPSY / ZiPS, updated nightly. Anchors against small-sample noise.">${fmt(p.metrics.proj)}</td>
+      <td title="Rest-of-season FIP projection — blend of several public projection systems, updated nightly. Anchors against small-sample noise.">${fmt(p.metrics.proj)}</td>
       <td>${fmtPct(p.metrics.kbb)}</td>
     </tr>`;
   }).join("");
@@ -8982,7 +8982,7 @@ function renderReliverRankings(pitchers, nameToTeam) {
       <th title="Rolling SIERA — IP-anchored window (≥20 IP)">SIERA</th>
       <th title="Statcast xERA — season-to-date">xERA</th>
       <th title="FG Pitcher Bot ERA — season-to-date">botERA</th>
-      <th title="Rest-of-season FIP projection (FG ATC / BatX / OOPSY / ZiPS blend, updated nightly)">Proj</th>
+      <th title="Rest-of-season FIP projection (blend of several public projection systems, updated nightly)">Proj</th>
       <th title="Strikeout rate minus walk rate — best single forward indicator (shown for context, not in wFIP)">K-BB%</th>
     </tr></thead>
     <tbody>${rows || `<tr><td colspan="10" class="rk-empty">${rpEmptyMsg}</td></tr>`}</tbody>
@@ -10972,7 +10972,7 @@ async function renderFuturesTab() {
     FUTURES_RENDERED = true;
     renderFuturesContent(root);
   } catch (e) {
-    root.innerHTML = `<div class="empty">No team futures data yet. The daily pipeline (BettingPros odds + PECOTA + FG projections) runs at 10:45 AM and 6:30 PM ET. <br><span style="opacity:0.7;font-size:0.85rem;">Error: ${e.message}</span></div>`;
+    root.innerHTML = `<div class="empty">No team futures data yet. The daily pipeline runs at 10:45 AM and 6:30 PM ET. <br><span style="opacity:0.7;font-size:0.85rem;">Error: ${e.message}</span></div>`;
   }
 }
 
