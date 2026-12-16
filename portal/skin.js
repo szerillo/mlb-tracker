@@ -52,14 +52,20 @@
     const team = (ab, exp, act, fav) => ln(ab + (fav ? ' ▸' : ''), `<i class="bs-exp">${exp.toFixed(1)}</i> <span class="bs-arrow">&rarr;</span> <strong>${act}</strong>`);
     let html = '';
     for (const day of d.days) {
-      html += `<div class="pk-score bs-day"><span class="pk-st">${esc(md(day.date))} &middot; day</span>${ln('Games', day.n)}${ln('Exp. winner won', day.hits + ' of ' + day.n)}${ln('Total off by', day.total_err.toFixed(1) + ' R')}</div>`;
+      // D3: pre-July days are recovered from repo history (sheet value committed before first pitch), not the live-locked
+      // daily archive. Marked with a dashed outline + the word "RECOVERED" (never color alone).
+      const rec = day.source === 'recovered';
+      const recTip = rec ? ' Expected runs recovered from repo history: the sheet value committed before first pitch (not the live-locked daily archive).' : ' Expected runs: live-locked daily archive.';
+      html += `<div class="pk-score bs-day${rec ? ' bs-rec' : ''}" title="${esc(day.source_label || '')}"><span class="pk-st">${esc(md(day.date))} &middot; ${rec ? 'day &middot; RECOVERED' : 'day &middot; LOCKED'}</span>${ln('Games', day.n)}${ln('Exp. winner won', day.hits + ' of ' + day.n)}${ln('Total off by', day.total_err.toFixed(1) + ' R')}</div>`;
       for (const g of day.games) {
-        html += `<div class="pk-score bs-game" title="Expected runs (pregame) → actual runs. ▸ = expected winner."><span class="pk-st">${esc(md(day.date))} &middot; final</span>`
+        html += `<div class="pk-score bs-game${rec ? ' bs-rec' : ''}" title="Expected runs (pregame) → actual runs (MLB final). ▸ = expected winner.${recTip}"><span class="pk-st">${esc(md(day.date))} &middot; ${rec ? 'final &middot; rec.' : 'final'}</span>`
           + team(g.away, g.exp_away, g.act_away, g.exp_winner === 'away') + team(g.home, g.exp_home, g.act_home, g.exp_winner === 'home')
           + `<span class="pk-ln bs-res">${mark(g.hit)}</span></div>`;
       }
     }
-    const nav = `<nav class="pk-strip bs-strip" data-pk="strip" aria-label="2026 results: expected runs before each game vs the final score"><span class="pk-strip-label">2026 exp. runs vs final</span>${html}</nav>`;
+    const bs = d.by_source || {}, pct = x => x && x.hit_rate != null ? Math.round(x.hit_rate * 1000) / 10 + '%' : '-';
+    const lab = `Expected winner won: LOCKED days ${pct(bs.live)} (${(bs.live || {}).n_games || 0} games), RECOVERED pre-July days ${pct(bs.recovered)} (${(bs.recovered || {}).n_games || 0} games). Finals from MLB statsapi.`;
+    const nav = `<nav class="pk-strip bs-strip" data-pk="strip" aria-label="2026 results: expected runs before each game vs the final score. Days marked RECOVERED use sheet values recovered from repo history before first pitch."><span class="pk-strip-label" title="${esc(lab)}">2026 exp. runs vs final</span>${html}</nav>`;
     PK.mount(bsSlot, nav, 'inside');
   }).catch(() => {});
 })();
