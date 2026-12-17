@@ -1,0 +1,30 @@
+{
+ "source": "Duet W7 Track record and Method page copy (Dec 17 2026), 13.6 Brief 12. A line renders on /method only when signed_off is true (Sean).",
+ "made": "2026-12-17",
+ "lines": [
+  {"id": "projections", "head": "Projections", "signed_off": false,
+   "text": "Each player's rates come from a weighted average of recent seasons, with more weight on the latest season, regressed toward league average based on playing time, then adjusted for age.",
+   "sean_flag": "Confirm the 'Marcel-style weights' wording, and that no outside system is blended in (repo conflict: live methodology.html and data/team_projections.json show outside systems in the blend)."},
+  {"id": "run_environment", "head": "Run environment", "signed_off": false,
+   "text": "League scoring is set season by season. In 2026 the baseball's carry changed twice, up the week of May 25 and down the week of Aug 3, and BARTOLO's run environment follows both.",
+   "sean_flag": "Sean picked the two-shift wording Dec 16; confirm for this page."},
+  {"id": "parks", "head": "Parks", "signed_off": false,
+   "text": "Each park gets a factor for how it plays for scoring.",
+   "sean_flag": "Confirm how the factors are built (years used, regression) before adding detail; Sutter Health Park value, 1.15 suggested."},
+  {"id": "pitchers", "head": "Pitchers", "signed_off": false,
+   "text": "Starters are built from a FIP-style base rate (strikeouts, walks and home runs), the parts of pitching that repeat from year to year, rather than from ERA, which swings with luck and defense.",
+   "sean_flag": "Confirm wording."},
+  {"id": "bullpens", "head": "Bullpens", "signed_off": false,
+   "text": "Each game accounts for how much each team's relievers threw in the days before.",
+   "sean_flag": null},
+  {"id": "wins", "head": "Wins", "signed_off": false,
+   "text": "Runs scored and allowed become a win percentage with the Pythagorean method, then wins over 162 games.",
+   "sean_flag": null},
+  {"id": "testing", "head": "Testing", "signed_off": false,
+   "text": "Model changes are pre-registered: the test, the data and the bar are written down before the run. Tests use seasons the model wasn't built on. Failed ideas go on a \"didn't work\" list so they aren't tried again quietly.",
+   "sean_flag": "Say whether the didn't-work list is public."},
+  {"id": "abs_2026", "head": "What changed in 2026", "signed_off": false,
+   "text": "The automated ball-strike system moved the called zone down. BARTOLO now scales pre-2026 walk rates up about 6% before pooling seasons and leaves strikeouts alone, and fits any umpire effect on 2026 and later only.",
+   "sean_flag": null}
+ ]
+}

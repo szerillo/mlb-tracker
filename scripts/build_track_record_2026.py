@@ -13,6 +13,8 @@ from collections import OrderedDict
 from html import escape
 from pathlib import Path
 
+from track_season import build as build_season
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "track_record_2026_xruns.json"
 OUT = ROOT / "track-record.html"
@@ -97,13 +99,15 @@ def main():
     n_p, h_p, e_p = summarize(post)
     exc = d.get("excluded_counts", {})
     corrected = len(d["finals"].get("corrected_from_model_grades", []))
+    season_css, season_html = build_season()
     html = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BARTOLO track record: 2026 game projections</title>
-<meta name="description" content="Every 2026 BARTOLO pregame expected-runs projection we have on file, next to the final score: {n_all:,} games, expected winner won {pct(h_all, n_all)}.">
+<meta name="robots" content="noindex,nofollow">
+<title>Track record | BARTOLO</title>
+<meta name="description" content="Every BARTOLO preseason win projection since 2020 next to what happened, misses included, with outside systems shown for comparison.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&family=Libre+Franklin:wght@400;600;700&display=swap">
 <style>
 :root{{--bg:#0a0e13;--panel:#141a22;--line:#2a3542;--text:#e8edf2;--muted:#9fb0c0;--blue:#56B4E9;--orange:#E69F00}}
@@ -135,6 +139,12 @@ details .scroll{{padding:0 14px 12px}}
 html,body{{overflow-x:hidden}}
 .vh{{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 .note{{color:var(--muted);font-size:14px}}
+.nav{{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}}
+.nav a{{min-height:44px;display:inline-flex;align-items:center}}
+.nav .season{{margin-left:auto;font:700 12px/1 "Archivo Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:6px 8px}}
+h3{{font:700 17px/1.2 "Archivo Narrow",sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:20px 0 8px}}
+footer{{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:14px}}
+{season_css}
 ul{{max-width:72ch}}
 @media (max-width:640px){{
   .kpis{{grid-template-columns:1fr 1fr}}
@@ -149,8 +159,10 @@ ul{{max-width:72ch}}
 </head>
 <body>
 <main class="wrap" id="main">
-<p class="top"><a href="/">&larr; BARTOLO</a></p>
-<h1>BARTOLO track record: 2026 game projections</h1>
+<nav class="top nav" aria-label="BARTOLO"><a href="/">&larr; BARTOLO</a><a href="/track-record" aria-current="page">Track record</a><a href="/method">Method</a><span class="season">2026 preseason projection</span></nav>
+<h1>Track record</h1>
+{season_html}
+<h2 id="games">2026 game by game</h2>
 <p class="lede">Every pregame expected-runs projection from the 2026 season that is on file, next to the final score. {n_all:,} games from {fmt_date(days[0]["date"])} to {fmt_date(days[-1]["date"])}, regular season and postseason. Nothing is left out for looking bad.</p>
 <div class="kpis" role="group" aria-label="2026 summary">
 <div><b>{n_all:,}</b><span>Games graded</span></div>
@@ -160,14 +172,14 @@ ul{{max-width:72ch}}
 </div>
 <p class="note">How to read it: a game counts as <b>HIT</b> (blue filled circle) when the team BARTOLO expected to score more runs won, and <b>MISS</b> (orange X) when it lost. &ldquo;Average miss on total runs&rdquo; is the gap between expected total runs and actual total runs, averaged over games.</p>
 
-<h2>By month</h2>
+<h3>By month</h3>
 <div class="scroll"><table>
 <thead><tr><th scope="col">Month</th><th scope="col">Days</th><th scope="col">Games</th><th scope="col">Expected winner won</th><th scope="col">Share</th><th scope="col">Avg total-runs miss</th><th scope="col">Projection</th></tr></thead>
 <tbody>{"".join(mrows)}</tbody>
 <tfoot><tr><th scope="row">All 2026</th><td>{len(days)}</td><td>{n_all:,}</td><td>{h_all:,}</td><td>{pct(h_all, n_all)}</td><td>{e_all:.2f}</td><td></td></tr></tfoot>
 </table></div>
 
-<h2>Where the projections come from</h2>
+<h3>Where the game projections come from</h3>
 <ul>
 <li><b>Locked ({n_l:,} games, {pct(h_l, n_l)}).</b> The daily archived copy of that day&rsquo;s projections, July 2 on.</li>
 <li><b>Recovered ({n_r:,} games, {pct(h_r, n_r)}).</b> For June 3 to July 1, the last version of the projections saved to this site&rsquo;s history <i>before</i> each game&rsquo;s first pitch. Nothing was recomputed after the fact; anything saved after first pitch was thrown out.</li>
@@ -175,12 +187,15 @@ ul{{max-width:72ch}}
 </ul>
 <p class="note">Known limits, stated up front: no game projections are stored for March 25 to June 2 or for most of June, so those games are not here. The locked daily copies were last saved after first pitch; a spot check of 72 games found 5 small edits after first pitch, none of which changed the expected winner. Final scores come from MLB&rsquo;s public stats feed; {corrected} finals that this site had stored before a game ended were corrected. Games left out: {exc.get("Postponed", 0)} postponed, {exc.get("Cancelled", 0)} cancelled, {exc.get("not on MLB schedule for this date", 0)} stale rows for games not played that day.</p>
 
-<h2>Every game</h2>
+<h3>Every game</h3>
 <p class="note">Open a month to see each game. Expected runs and finals are away - home.</p>
 {"".join(details)}
 
 <h2>Data</h2>
-<p><a href="data/track_record_2026_xruns.json" download>Download the full 2026 record</a> (one row per game, in JSON), with every excluded game and every corrected final listed.</p>
+<p><a href="data/track_record_2026_xruns.json" download>Download the full 2026 game record</a> (one row per game, in JSON), with every excluded game and every corrected final listed. Season numbers: <a href="data/track_summary.json" download>track_summary.json</a>, 2026 teams: <a href="data/track_2026.json" download>track_2026.json</a>, big calls: <a href="data/called_it.json" download>called_it.json</a>.</p>
+<footer>Methods and data rules: see <a href="/method">Method</a>. Last updated: December 16, 2026.
+<!-- TODO [Sean]: Duet footer also links FAQ; no /faq page exists yet (13.6 Brief 13), so the link is left out until it does. -->
+</footer>
 <p class="top"><a href="/">&larr; Back to BARTOLO</a></p>
 </main>
 </body>

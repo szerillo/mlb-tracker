@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>How BARTOLO works | BARTOLO</title>
+<meta name="description" content="How BARTOLO works, in plain English first and in detail below, including how every change is tested before it's used.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&family=Libre+Franklin:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#0a0e13;--panel:#141a22;--line:#2a3542;--text:#e8edf2;--muted:#9fb0c0;--blue:#56B4E9;--orange:#E69F00}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Libre Franklin",system-ui,sans-serif}
+a{color:var(--blue)}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 60px}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.nav a{font:700 14px/1 "Archivo Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.nav .season{margin-left:auto;font:700 12px/1 "Archivo Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:6px 8px}
+h1{font:700 34px/1.1 "Archivo Narrow",sans-serif;letter-spacing:.02em;margin:14px 0 8px}
+h2{font:700 22px/1.2 "Archivo Narrow",sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.rules{list-style:none;padding:0}
+.rules li{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--blue);padding:10px 14px;margin:8px 0}
+.defs dt{font-weight:700;margin-top:8px}
+.defs dd{margin:0 0 8px 0}
+details{background:var(--panel);border:1px solid var(--line);margin:8px 0;padding:0 14px}
+summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:15px}
+@media (max-width:640px){h1{font-size:28px}}
+</style>
+</head>
+<body>
+<main class="wrap" id="main">
+<nav class="nav" aria-label="BARTOLO"><a href="/">&larr; BARTOLO</a><a href="/track-record">Track record</a><a href="/method" aria-current="page">Method</a><span class="season">2026 preseason projection</span></nav>
+<h1>How BARTOLO works</h1>
+
+<h2>In plain English</h2>
+<p>BARTOLO starts with players. For each one, it looks at the last few seasons, weights the recent ones more, and pulls the numbers toward league average when the sample is small. It adjusts for age and for the parks a player played in.</p><p>Players add up to a lineup and a pitching staff. Those become runs scored and runs allowed per game, and runs become wins. That&rsquo;s the season projection.</p><p>For a single game, BARTOLO adds what&rsquo;s known that day: the lineups, the starting pitchers, how tired each bullpen is, the weather and the park.</p>
+<p>Two rules sit on top of everything:</p>
+<ul class="rules"><li><b>We test before we use.</b> A change goes into BARTOLO only after it beats the old version on seasons it hasn&rsquo;t seen. We write down the test and the bar before looking at the answer.</li><li><b>We publish the misses.</b> The <a href="/track-record">Track record</a> page shows every team, every year, including the ones we got badly wrong.</li></ul>
+
+<h2>What BARTOLO doesn&rsquo;t do</h2>
+<!-- TODO [Sean] CONFLICT, held back: Duet's first line "It doesn't use another system's projections inside its numbers. Outside systems appear only on the
+Track record page, for comparison." The repo disagrees: live methodology.html says the win totals are a blend of several public systems alongside Sean's own,
+and data/team_projections.json lists outside sources. Repo data wins until Sean says which is true for BARTOLO going forward. -->
+<ul><li>It doesn&rsquo;t know about injuries, trades or call-ups until they happen.</li><li>It doesn&rsquo;t claim to beat the betting market over the long run. Over six seasons it has been about as accurate as the market, with a clearly better 2026.</li></ul>
+
+<!-- Details section ("Show the details", 13.6 Brief 12): renders only lines Sean has signed off in data/method.json.
+TODO [Sean] Projections: not signed off yet, hidden. Flag: Confirm the 'Marcel-style weights' wording, and that no outside system is blended in (repo conflict: live methodology.html and data/team_projections.json show outside systems in the blend).
+TODO [Sean] Run environment: not signed off yet, hidden. Flag: Sean picked the two-shift wording Dec 16; confirm for this page.
+TODO [Sean] Parks: not signed off yet, hidden. Flag: Confirm how the factors are built (years used, regression) before adding detail; Sutter Health Park value, 1.15 suggested.
+TODO [Sean] Pitchers: not signed off yet, hidden. Flag: Confirm wording.
+TODO [Sean] Bullpens: not signed off yet, hidden.
+TODO [Sean] Wins: not signed off yet, hidden.
+TODO [Sean] Testing: not signed off yet, hidden. Flag: Say whether the didn't-work list is public.
+TODO [Sean] What changed in 2026: not signed off yet, hidden. -->
+
+<footer><a href="/track-record">Track record</a>
+<!-- TODO: Duet footer also lists FAQ and Model card; those pages don't exist yet (13.6 Brief 13), so no links until they do. -->
+</footer>
+</main>
+</body>
+</html>
