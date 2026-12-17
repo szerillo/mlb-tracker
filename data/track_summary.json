@@ -1,20 +1,20 @@
 {
- "source": "Duet W7 TRM doc (Dec 17 ~1:15 AM), from the 13.4 Track record Sheet Summary tab; same-team comparisons computed by Duet from Team detail rows",
+ "source": "Sean's posted preseason numbers as recorded in his workbook (data/track_posted.json; 2026 = Mar 18 set), scored by scripts/build_track_posted.py",
  "made": "2026-12-17",
  "years": [
   {
    "year": 2026,
    "whose": "BARTOLO",
-   "teams": 28,
-   "bartolo_mae": 6.63,
-   "market_mae": 7.93,
-   "lean_right": 18,
+   "teams": 30,
+   "bartolo_mae": 7.33,
+   "market_mae": 8.28,
+   "lean_right": 20,
    "lean_wrong": 10,
    "no_calls": 0,
-   "big_right": 13,
-   "big_wrong": 2,
+   "big_right": 10,
+   "big_wrong": 1,
    "counted": true,
-   "note": "28 teams: Athletics and Tigers preseason cells unusable, left out"
+   "note": null
   },
   {
    "year": 2025,
@@ -34,12 +34,12 @@
    "year": 2024,
    "whose": "BARTOLO",
    "teams": 30,
-   "bartolo_mae": 7.3,
-   "market_mae": 7.1,
+   "bartolo_mae": 7.34,
+   "market_mae": 7.13,
    "lean_right": 15,
    "lean_wrong": 15,
    "no_calls": 0,
-   "big_right": 4,
+   "big_right": 5,
    "big_wrong": 3,
    "counted": true,
    "note": null
@@ -48,7 +48,7 @@
    "year": 2023,
    "whose": "BARTOLO",
    "teams": 30,
-   "bartolo_mae": 9.19,
+   "bartolo_mae": 9.18,
    "market_mae": 9.1,
    "lean_right": 14,
    "lean_wrong": 16,
@@ -76,12 +76,12 @@
    "year": 2021,
    "whose": "BARTOLO",
    "teams": 30,
-   "bartolo_mae": 9.25,
+   "bartolo_mae": 9.26,
    "market_mae": 8.93,
-   "lean_right": 14,
-   "lean_wrong": 16,
+   "lean_right": 15,
+   "lean_wrong": 15,
    "no_calls": 0,
-   "big_right": 4,
+   "big_right": 3,
    "big_wrong": 4,
    "counted": true,
    "note": null
@@ -90,121 +90,41 @@
    "year": 2020,
    "whose": "BARTOLO",
    "teams": 30,
-   "bartolo_mae": 11.0,
+   "bartolo_mae": 11.01,
    "market_mae": 10.84,
-   "lean_right": 15,
+   "lean_right": 12,
    "lean_wrong": 15,
-   "no_calls": 0,
+   "no_calls": 3,
    "big_right": 1,
    "big_wrong": 1,
    "counted": false,
-   "note": "60-game season, finals scaled to 162; shown, not in the six-season total"
+   "note": "60-game season, finals scaled to 162; numbers were posted as whole wins, so some land exactly on the total; shown, not in the six-season total"
   },
   {
    "year": 2019,
    "whose": "outside average",
    "counted": false,
-   "note": "Average of four outside systems; not BARTOLO, not counted"
+   "note": "Average of outside projections; not BARTOLO, not counted"
   }
  ],
  "totals": {
   "2021-26": {
-   "teams": 178,
-   "bartolo_mae": 7.94,
-   "market_mae": 7.99,
-   "lean_right": 95,
-   "lean_wrong": 82,
+   "teams": 180,
+   "bartolo_mae": 8.05,
+   "market_mae": 8.06,
+   "lean_right": 98,
+   "lean_wrong": 81,
    "no_calls": 1,
-   "big_right": 29,
-   "big_wrong": 18
+   "big_right": 26,
+   "big_wrong": 17
   }
  },
- "p_value_2021_26": 0.18,
- "compare": {
-  "note": "Comparison only. Outside systems are not ours and never count in our record. Same teams only.",
-  "span": [
-   {
-    "system": "PECOTA",
-    "years": "2021-2025",
-    "teams": 150,
-    "bartolo": 8.19,
-    "outside": 8.55,
-    "market": 8.01
-   },
-   {
-    "system": "Davenport",
-    "years": "2021-2026",
-    "teams": 178,
-    "bartolo": 7.94,
-    "outside": 8.41,
-    "market": 7.99
-   },
-   {
-    "system": "FanGraphs",
-    "years": "2021, 2025, 2026",
-    "teams": 88,
-    "bartolo": 7.65,
-    "outside": 7.79,
-    "market": 7.93
-   }
-  ],
-  "by_year": [
-   {
-    "year": 2026,
-    "label": "2026 (28 teams)",
-    "bartolo": 6.63,
-    "pecota": null,
-    "fangraphs": 7.23,
-    "davenport": 8.43,
-    "market": 7.93
-   },
-   {
-    "year": 2025,
-    "bartolo": 7.01,
-    "pecota": 7.49,
-    "fangraphs": 6.78,
-    "davenport": 7.23,
-    "market": 6.93
-   },
-   {
-    "year": 2024,
-    "bartolo": 7.3,
-    "pecota": 8.06,
-    "fangraphs": null,
-    "davenport": 7.37,
-    "market": 7.1
-   },
-   {
-    "year": 2023,
-    "bartolo": 9.19,
-    "pecota": 9.26,
-    "fangraphs": null,
-    "davenport": 8.87,
-    "market": 9.1
-   },
-   {
-    "year": 2022,
-    "bartolo": 8.17,
-    "pecota": 7.35,
-    "fangraphs": null,
-    "davenport": 9.8,
-    "market": 7.97
-   },
-   {
-    "year": 2021,
-    "bartolo": 9.25,
-    "pecota": 10.56,
-    "fangraphs": 9.31,
-    "davenport": 8.77,
-    "market": 8.93
-   }
-  ]
- },
+ "p_value_2021_26": 0.116,
  "biggest_misses": [
   [
    2026,
-   "Mariners 96.9, won 76; White Sox 66.4, won 84; Rays 81.7, won 98",
-   "Cubs (off 0.3), Pirates (0.4)"
+   "Mariners 96.3, won 76; White Sox 64.8, won 84; Giants 83.5, won 65",
+   "Astros (0.1), Phillies (0.3)"
   ],
   [
    2025,
@@ -233,8 +153,8 @@
   ],
   [
    2020,
-   "Diamondbacks 87.2, won 67.5 per 162; Marlins 64.1, won 83.7; Nationals 89.5, won 70.2",
-   "Cardinals (1.7), Reds (2.6)"
+   "Marlins 64, won 83.7 per 162; Diamondbacks 87, won 67.5; Rays 89, won 108.0",
+   "Cardinals (1.2), Reds (2.3)"
   ]
  ],
  "other": {

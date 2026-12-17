@@ -6,7 +6,7 @@ Writes: win-totals.html, teams.html, team/<CODE>.html (30), players.html, playof
         and the offseason "What BARTOLO is" block inside index.html (between BARTOLO-HOME markers) + noindex on index.html.
 Rules: noindex on every page; anything marked [2027 run] in the copy is not shown (before-the-run copy only);
        [Sean] lines stay in HTML comments; no projection-system names; numbers come from repo data files:
-       data/track_summary.json (Home line), data/track_2026.json (2026 cards + header strip),
+       data/track_summary.json (Home line), data/track_2026.json (2026 cards + header strip; Sean's posted Mar 18 numbers since Dec 17),
        data/track_teams.json (2021-26 record per team), data/_fg_ytd.json (2026 final player lines).
 Colorblind-safe marks: blue triangle up + word, orange triangle down + word, grey diamond + word.
 usage: python3 scripts/build_d4_pages.py
@@ -80,7 +80,7 @@ def strip():
             f'<span class="chip"><span class="sh-up">&#9650;</span> {c["up"]} beat ours by more than 2 W</span>'
             f'<span class="chip"><span class="sh-down">&#9660;</span> {c["down"]} short by more than 2 W</span>'
             f'<span class="chip"><span class="sh-same">&#9670;</span> {c["same"]} within 2 W</span>'
-            f'<span class="chip">{c[None]} no preseason number</span></div>')
+            + (f'<span class="chip">{c[None]} no preseason number</span>' if c[None] else "") + '</div>')
 
 
 def page(path, title, desc, current, body, depth=""):
@@ -164,7 +164,7 @@ def teams():
     body = f"""<h1>Teams</h1>
 <p class="lede">Every club, with how BARTOLO&rsquo;s 2026 preseason number compared with the final record. 2027 numbers arrive in January.</p>
 <!-- [2027 run] after-the-run lede and card ("2027: [wins] W &middot; playoffs [x]%" + one reason) hidden until the run. -->
-<p class="sub" style="color:var(--muted);font-size:15px">Each card: our 2026 preseason wins &rarr; final wins. &#9650; the team beat our number by more than 2 wins, &#9660; fell short by more than 2, &#9670; within 2. Athletics and Tigers had no usable preseason number in 2026.</p>
+<p class="sub" style="color:var(--muted);font-size:15px">Each card: our 2026 preseason wins &rarr; final wins. &#9650; the team beat our number by more than 2 wins, &#9660; fell short by more than 2, &#9670; within 2.</p>
 <div class="cards">{"".join(cards)}</div>"""
     page("teams.html", "Teams | BARTOLO", "BARTOLO's projection for all 30 MLB teams and the reasons behind each number.", "/teams", body)
     for t in T26["teams"]:
@@ -243,7 +243,7 @@ def home():
 <!-- [2027 run] "BARTOLO's 2027 numbers, last changed [date] after [move]." hidden until the run. -->
 <p style="margin:0 0 10px"><a href="/win-totals" style="margin-right:16px">Win totals</a><a href="/playoff-odds" style="margin-right:16px">Playoff odds</a><a href="/awards" style="margin-right:16px">Awards</a><a href="/teams" style="margin-right:16px">Teams</a><a href="/players">Players</a></p>
 <h2 style="font:700 20px/1.2 'Archivo Narrow',sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:10px 0 6px">Track record in one line</h2>
-<p style="margin:0 0 6px">From 2021 through 2026, BARTOLO&rsquo;s preseason win totals finished on the right side of the betting total for {t["lean_right"]} teams and the wrong side for {t["lean_wrong"]}, with {"one team" if t["no_calls"] == 1 else str(t["no_calls"]) + " teams"} where our number matched the total. On its strongest opinions, 3 wins or more off the total, it went {t["big_right"]}-{t["big_wrong"]}. Average miss: {t["bartolo_mae"]:.1f} wins, about the same as the market&rsquo;s {t["market_mae"]:.1f}.</p>
+<p style="margin:0 0 6px">From 2021 through 2026, BARTOLO&rsquo;s preseason win totals finished on the right side of the betting total for {t["lean_right"]} teams and the wrong side for {t["lean_wrong"]}, with {"one team" if t["no_calls"] == 1 else str(t["no_calls"]) + " teams"} where our number matched the total. On its strongest opinions, 3 wins or more off the total, it went {t["big_right"]}-{t["big_wrong"]}. Average miss: {t["bartolo_mae"]:.2f} wins, about the same as the market&rsquo;s {t["market_mae"]:.2f}.</p>
 <p style="margin:0"><a href="/track-record">Every team, every year</a> &middot; <a href="/method">Method</a> &middot; <span style="color:var(--muted)">Data made {MADE}</span></p>
 </section>
 <!-- BARTOLO-HOME end -->

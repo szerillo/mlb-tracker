@@ -2,7 +2,8 @@
 """Season-level part of track-record.html (D4 staging, Dec 17 2026).
 
 Copy: Duet W7 "Track record and Method page copy" (Dec 17), 13.6 Brief 11.
-Data: data/track_summary.json (13.4 Summary), data/track_2026.json (13.4 Team detail 2026, finals re-checked vs MLB),
+Data: data/track_summary.json + data/track_2026.json, both built by scripts/build_track_posted.py from data/track_posted.json
+      (Sean's posted numbers as recorded in his workbook; 2026 = the Mar 18 set, Sean's ruling Dec 17),
       data/called_it.json (34 calls, outcomes re-checked vs MLB standings).
 Colorblind-safe: up = blue triangle + word, down = orange triangle + word, same = grey diamond + word. Never color alone.
 Imported by scripts/build_track_record_2026.py; returns (css, html).
@@ -24,8 +25,6 @@ tr.aside th,tr.aside td{color:var(--muted)}
 .shape.up .sh{color:var(--blue)}
 .shape.down .sh{color:var(--orange)}
 .shape.same .sh{color:#9a9a9a}
-.cmp{border:1px dashed var(--line);padding:4px 16px 12px;margin-top:10px}
-.cmp .tag{display:inline-block;font:700 12px/1 "Archivo Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--muted);color:var(--muted);padding:4px 6px;margin-top:12px}
 .calls li{margin:4px 0}
 """
 
@@ -47,7 +46,7 @@ def shape(s, label):
 def rec(y):
     s = f'{y["lean_right"]}-{y["lean_wrong"]}'
     if y.get("no_calls"):
-        s += f', {y["no_calls"]} no-call'
+        s += f', {y["no_calls"]} no-call' + ("s" if y["no_calls"] > 1 else "")
     return s
 
 
@@ -59,8 +58,11 @@ def build():
     yrs = {y["year"]: y for y in S["years"]}
     tot = S["totals"]["2021-26"]
     # Duet build checks (13.6 Brief 11) enforced here so a bad data edit fails the build.
-    assert (tot["teams"], tot["lean_right"], tot["lean_wrong"], tot["no_calls"]) == (178, 95, 82, 1)
-    assert (tot["big_right"], tot["big_wrong"], tot["bartolo_mae"], tot["market_mae"]) == (29, 18, 7.94, 7.99)
+    # Dec 17 switch to the posted numbers (Sean): 2021-26 98-81, 1 no-call; 2026 Mar 18 set 20-10, 7.33 vs 8.28.
+    assert (tot["teams"], tot["lean_right"], tot["lean_wrong"], tot["no_calls"]) == (180, 98, 81, 1)
+    assert (tot["big_right"], tot["big_wrong"], tot["bartolo_mae"], tot["market_mae"]) == (26, 17, 8.05, 8.06)
+    y26 = yrs[2026]
+    assert (y26["teams"], y26["lean_right"], y26["lean_wrong"], y26["bartolo_mae"], y26["market_mae"]) == (30, 20, 10, 7.33, 8.28)
     assert rec(yrs[2022]) == "19-10, 1 no-call"
     assert yrs[2019]["whose"] != "BARTOLO" and not yrs[2019]["counted"]
     counted = [y for y in S["years"] if y.get("counted")]
@@ -94,15 +96,9 @@ def build():
                        f'<td data-l="Final wins" class="num">{t["final_wins"]}</td><td data-l="Gap" class="num">{g:+.1f}</td>'
                        f'<td data-l="Result">{shape(t["shape"], t["label"])}</td></tr>')
     n_used = sum(1 for t in teams if t["bartolo_pre"] is not None)
+    assert n_used == 30
     mae26 = sum(abs(t["gap"]) for t in teams if t["gap"] is not None) / n_used
     assert round(mae26, 2) == yrs[2026]["bartolo_mae"], "2026 team rows disagree with the summary"
-
-    cmp_span = "".join(f'<tr><th scope="row">{escape(r["system"])}, {escape(r["years"])}</th><td class="num">{r["teams"]}</td>'
-                       f'<td class="num">{f2(r["bartolo"])}</td><td class="num">{f2(r["outside"])}</td><td class="num">{f2(r["market"])}</td></tr>'
-                       for r in S["compare"]["span"])
-    cmp_year = "".join(f'<tr><th scope="row">{escape(r.get("label", str(r["year"])))}</th><td class="num">{f2(r["bartolo"])}</td>'
-                       f'<td class="num">{f2(r["pecota"])}</td><td class="num">{f2(r["fangraphs"])}</td><td class="num">{f2(r["davenport"])}</td>'
-                       f'<td class="num">{f2(r["market"])}</td></tr>' for r in S["compare"]["by_year"])
 
     calls = C["calls"]
     misses = [c for c in calls if not c[5]]
@@ -118,8 +114,7 @@ def build():
 <!-- D4 staging (Dec 17): season-level copy from Duet W7 TRM doc + 13.6 Brief 11. Numbers from the 13.4 Sheet via data/track_summary.json.
 TODO [Sean]: whether the Called-it section stays on Track record (Duet: open for Sean).
 TODO [Sean]: "Preseason win-total card, 2026: 12-5" held back; not checkable from repo data and the 2026 win-total calls in the called-it list go 9-4.
-TODO: per-team rows for 2020-2025 (data/track_teams.json from the 13.4 Team detail tab) not built: the tab isn't in the repo yet. 2026 rows are in data/track_2026.json.
-TODO: "Last updated" uses Duet's 13.4 read date (Dec 16 2026); swap to the Sheet export date when known. -->
+Dec 17: record switched to Sean's posted numbers (Mar 18 set for 2026), per Sean. The outside-system comparison block was removed (never name other projection systems). -->
 <p class="lede">Every season BARTOLO has projected in full, next to what happened. We count every team, not just the good calls.</p>
 <dl class="defs">
 <dt>Two ways we score it</dt>
@@ -135,13 +130,14 @@ TODO: "Last updated" uses Duet's 13.4 read date (Dec 16 2026); swap to the Sheet
 </table></div>
 <ul class="note">
 <li>2020 was a 60-game season. The projections and totals were made for 162 games, so final records are scaled to 162. It&rsquo;s shown, but kept out of the six-season total.</li>
-<li>2019 isn&rsquo;t BARTOLO. That year&rsquo;s numbers were an average of four outside systems, so we show the year for completeness and don&rsquo;t count it.</li>
-<li>2026 counts 28 teams. Two preseason cells in the workbook (Athletics, Tigers) are unusable, so we leave them out rather than guess.</li>
+<li>2020 numbers were posted as whole wins, so three teams landed exactly on the total (no-calls).</li>
+<li>2019 isn&rsquo;t BARTOLO. That year&rsquo;s numbers were an average of outside projections, so we show the year for completeness and don&rsquo;t count it.</li>
+<li>Every number here is the one we posted before the season. For 2026 that&rsquo;s the Mar. 18 set.</li>
 </ul>
 
 <h2>What this does and doesn&rsquo;t show</h2>
-<p>Over six full seasons, BARTOLO and the betting market were about equally accurate: an average miss of 7.94 wins against the market&rsquo;s 7.99. Against the total, BARTOLO went 95-82 (54%). A coin would do that about 1 time in 5, so the six-year record is promising, not proven.</p>
-<p>Almost all of the edge is 2026. That year BARTOLO missed by 6.63 wins against the market&rsquo;s 7.93, went 18-10 against the total, and 13-2 when it disagreed with the total by 3 or more wins. From 2021 to 2025, BARTOLO was slightly less accurate than the market every year, by 0.1 to 0.3 wins. 2023 was a losing year (14-16).</p>
+<p>Over six full seasons, BARTOLO and the betting market were about equally accurate: an average miss of {tot["bartolo_mae"]:.2f} wins against the market&rsquo;s {tot["market_mae"]:.2f}. Against the total, BARTOLO went {tot["lean_right"]}-{tot["lean_wrong"]} ({100 * tot["lean_right"] / (tot["lean_right"] + tot["lean_wrong"]):.0f}%). A coin would do that about 1 time in {round(1 / S["p_value_2021_26"])}, so the six-year record is promising, not proven.</p>
+<p>Almost all of the edge is 2026. That year BARTOLO missed by {y26["bartolo_mae"]:.2f} wins against the market&rsquo;s {y26["market_mae"]:.2f}, went {y26["lean_right"]}-{y26["lean_wrong"]} against the total, and {y26["big_right"]}-{y26["big_wrong"]} when it disagreed with the total by 3 or more wins. From 2021 to 2025, BARTOLO was slightly less accurate than the market every year, by 0.1 to 0.3 wins. 2023 was a losing year (14-16).</p>
 
 <h2>Biggest misses, every year</h2>
 <p>We list them because a track record without its misses isn&rsquo;t a track record.</p>
@@ -155,21 +151,6 @@ TODO: "Last updated" uses Duet's 13.4 read date (Dec 16 2026); swap to the Sheet
 <table class="games"><caption class="vh">2026 preseason projection vs final, all 30 teams</caption>
 <thead><tr><th scope="col">Team</th><th scope="col">Our projection</th><th scope="col">Final wins</th><th scope="col">Gap</th><th scope="col">Result</th></tr></thead>
 <tbody>{"".join(trs)}</tbody></table></div></details>
-
-<h2 id="compare">How we compare (for comparison only)</h2>
-<div class="cmp">
-<span class="tag">Comparison only, not ours</span>
-<p>Outside projection systems are shown so you can judge BARTOLO against them. They are not ours and never count in our record. Each comparison uses only the teams where both numbers exist.</p>
-<div class="scroll"><table>
-<thead><tr><th scope="col">Years</th><th scope="col">Teams</th><th scope="col">BARTOLO miss</th><th scope="col">Outside system&rsquo;s miss</th><th scope="col">Market miss</th></tr></thead>
-<tbody>{cmp_span}</tbody></table></div>
-<p class="note">There is no PECOTA number for 2026 and no FanGraphs number for 2022 to 2024 in our records, so those years are left out of those comparisons.</p>
-<h3>By year</h3>
-<div class="scroll"><table>
-<thead><tr><th scope="col">Year</th><th scope="col">BARTOLO</th><th scope="col">PECOTA</th><th scope="col">FanGraphs</th><th scope="col">Davenport</th><th scope="col">Market</th></tr></thead>
-<tbody>{cmp_year}</tbody></table></div>
-<p>Plain reading: BARTOLO&rsquo;s miss was lower than PECOTA&rsquo;s and Davenport&rsquo;s over the full span and about the same as FanGraphs&rsquo;. The betting market was the toughest benchmark: over 2021-2025 it beat everyone, BARTOLO included.</p>
-</div>
 
 <h2 id="called-it">Big calls, every one counted</h2>
 <p>{len(calls)} calls, {len(hits)} hits and {len(misses)} misses. Misses first.</p>
