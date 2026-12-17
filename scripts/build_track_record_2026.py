@@ -180,7 +180,7 @@ ul{{max-width:72ch}}
 {"".join(details)}
 
 <h2>Data</h2>
-<p>The full record, one row per game, is in <a href="data/track_record_2026_xruns.json">track_record_2026_xruns.json</a>, with every excluded game and every corrected final listed.</p>
+<p><a href="data/track_record_2026_xruns.json" download>Download the full 2026 record</a> (one row per game, in JSON), with every excluded game and every corrected final listed.</p>
 <p class="top"><a href="/">&larr; Back to BARTOLO</a></p>
 </main>
 </body>
